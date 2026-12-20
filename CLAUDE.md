@@ -66,7 +66,18 @@ AI 插圖、實物圖鑑（拍照收集卡）、購物任務、反向猜字、�
 | `words` | `id` = `主題id:英文slug`（例 `pharmacy:copay`） | 主題包的單字欄位 + `themeId`、`order`、`imageId`、`imageRef`、`imageSource`（`upload`/`pixabay`/`emoji`/`text`）、`stats: { correct, wrong, lastSeen, lastCorrect }`；選填 `custom: true`（自己新增的字）、`edited: true`（改過的內建字，改版時不覆蓋） |
 | `dialogues` | `id` = `主題id:對話id` | 主題包的對話欄位 + `themeId`、`order`、`best`（最佳成績＝第一次就選對的步數，沒玩過是 `null`） |
 | `images` | `id`（例 `img_xxxx`） | `{ id, blob, source: 'upload'/'pixabay', createdAt }`；照片會先縮到最長邊 600px 的 JPEG（見 `js/images.js`） |
-| `settings` | `key` | `{ key, value }`；目前的 key：`questionsPerRound`、`secondsPerQuestion`、`decayDays`（預設值見 `js/app-settings.js`） |
+| `settings` | `key` | `{ key, value }`；目前的 key：`questionsPerRound`、`secondsPerQuestion`、`decayDays`（預設值和可調範圍見 `js/app-settings.js`） |
 
 - 匯入主題包一律透過 `js/themes.js` 的 `importThemePack()`；同 id 的單字會保留 `stats` 和自己上傳／圖庫的圖片，同 id 的對話會保留 `best`；`edited` 的字保留你的版本，`deletedWordIds` 裡的字不加回來
 - 修改內建主題內容後，要把 `js/themes.js` 中 `BUILTIN_THEMES` 對應的 `version` +1
+
+### 備份檔（設定頁匯出／匯入，見 `js/backup.js`）
+```json
+{ "format": "eet-backup-v1", "exportedAt": "ISO 時間", "appVersion": "2026.12.21-8",
+  "themes": [], "words": [], "dialogues": [], "settings": [],
+  "images": [ { "id": "img_xxx", "source": "upload", "createdAt": 0, "dataUrl": "data:image/jpeg;base64,..." } ] }
+```
+- `themes`／`words`／`dialogues`／`settings` 就是 IndexedDB 各資料表的原樣
+- `images` 只放自己上傳的照片；圖庫圖片靠單字的 `imageRef` 重抓
+- API key（`geminiApiKey`、`pixabayApiKey`）**不會**匯出；匯入時保留裝置上原本的 key
+- 匯入＝整個取代（一個 transaction，失敗就全部不變）

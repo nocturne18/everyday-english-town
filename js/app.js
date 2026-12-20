@@ -38,7 +38,7 @@ async function route() {
     } else if (parts[0] === 'edit' && parts[1] && parts[2]) {
       await renderWordEdit(app, decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
     } else if (parts[0] === 'settings') {
-      renderSettings(app);
+      await renderSettings(app);
     } else {
       await renderMap(app);
     }

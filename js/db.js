@@ -79,6 +79,25 @@ export async function deleteOne(storeName, key) {
   return toPromise(db.transaction(storeName, 'readwrite').objectStore(storeName).delete(key));
 }
 
+// 整個換掉：清空好幾個資料表，再寫入新資料（還原備份用）
+// 全部在同一個 transaction：中途出錯會整個取消，不會只還原一半
+// data 長這樣：{ themes: [...], words: [...], ... }
+export async function replaceAll(data) {
+  const db = await openDb();
+  const storeNames = Object.keys(data);
+  const tx = db.transaction(storeNames, 'readwrite');
+  storeNames.forEach((name) => {
+    const store = tx.objectStore(name);
+    store.clear();
+    data[name].forEach((item) => store.put(item));
+  });
+  return new Promise((resolve, reject) => {
+    tx.oncomplete = () => resolve();
+    tx.onerror = () => reject(tx.error);
+    tx.onabort = () => reject(tx.error);
+  });
+}
+
 // 一次寫入多筆：全部成功才算成功（同一個 transaction）
 export async function putMany(storeName, items) {
   const db = await openDb();
