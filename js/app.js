@@ -42,8 +42,30 @@ function showError(error) {
     </div>`;
 }
 
+// 註冊 Service Worker（更新策略見 service-worker.js 和 PLAN.md 第 9 節）
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  // 打開 App 時，如果已經有舊的 Service Worker 在管這個頁面，之後換新版時才需要提示
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register('service-worker.js');
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (hadController) showUpdateToast();
+  });
+}
+
+// 畫面下方的「有新版本」提示，點一下就重新載入
+function showUpdateToast() {
+  if (document.querySelector('.update-toast')) return;
+  const toast = document.createElement('button');
+  toast.className = 'update-toast';
+  toast.textContent = '🎉 有新版本，點這裡重新整理';
+  toast.addEventListener('click', () => location.reload());
+  document.body.appendChild(toast);
+}
+
 // 啟動：先確保內建主題已存進 IndexedDB，再顯示畫面
 async function start() {
+  registerServiceWorker();
   try {
     await ensureBuiltinThemes();
   } catch (error) {

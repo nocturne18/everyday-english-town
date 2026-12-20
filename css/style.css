@@ -264,4 +264,26 @@ a { color: inherit; text-decoration: none; }
   margin: 12px 0;
 }
 .card h2 { font-size: 16px; color: var(--muted); }
+.card .big-btn { width: 100%; margin-top: 12px; justify-content: center; }
+.big-btn.secondary { background: #607D8B; }
+.hint { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+
+/* 「有新版本」提示：固定在畫面下方 */
+.update-toast {
+  position: fixed;
+  left: 50%;
+  bottom: max(16px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  z-index: 20;
+  padding: 14px 20px;
+  border: none;
+  border-radius: 999px;
+  background: #333;
+  color: white;
+  font: inherit;
+  font-weight: 700;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+  white-space: nowrap;
+  cursor: pointer;
+}
 .version { font-family: ui-monospace, Consolas, monospace; font-size: 18px; margin: 0; }
