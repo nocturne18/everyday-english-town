@@ -15,6 +15,7 @@ import { getThemeContent } from '../themes.js';
 import { getSettings } from '../app-settings.js';
 import { speak } from '../speech.js';
 import { wordWeight, pickWeighted, shuffle, recordAnswer, themeMastery } from '../review.js';
+import { getImageUrls } from '../images.js';
 
 const BOARD_SIZE = 12; // 場景裡的物品數
 
@@ -29,11 +30,12 @@ export async function renderSceneHunt(container, themeId) {
   }
   const settings = await getSettings();
   const { words } = await getThemeContent(themeId);
-  startRound(container, theme, words, settings);
+  const imageUrls = await getImageUrls(words); // 有照片的單字 → 照片網址
+  startRound(container, theme, words, settings, imageUrls);
 }
 
 // ===== 準備一輪 =====
-function startRound(container, theme, words, settings) {
+function startRound(container, theme, words, settings, imageUrls) {
   const questionCount = Math.min(settings.questionsPerRound, words.length, BOARD_SIZE);
 
   // 1. 依權重抽出這輪要考的字（答錯多的、上次答錯的、衰退的字比較容易被抽到）
@@ -47,7 +49,7 @@ function startRound(container, theme, words, settings) {
 
   // 這一輪的狀態
   const state = {
-    theme, words, settings, targets, board,
+    theme, words, settings, imageUrls, targets, board,
     index: 0,             // 第幾題（從 0 開始）
     score: 0,
     correctCount: 0,
@@ -73,7 +75,7 @@ function startRound(container, theme, words, settings) {
         <span class="hunt-prompt-speak">🔊</span>
       </button>
       <div class="hunt-scene">
-        ${board.map(itemHtml).join('')}
+        ${board.map((w) => itemHtml(w, imageUrls.get(w.id))).join('')}
       </div>
     </section>`;
 
@@ -91,13 +93,19 @@ function startRound(container, theme, words, settings) {
 }
 
 // 場景裡的一個物品：隨機一點點旋轉和位移，看起來像散放的
-function itemHtml(word) {
+function itemHtml(word, imageUrl) {
   const rotate = Math.round(Math.random() * 16 - 8);  // -8～8 度
   const dx = Math.round(Math.random() * 10 - 5);      // -5～5 px
   const dy = Math.round(Math.random() * 10 - 5);
+  // 有照片：照片下方加中文
   // 有 emoji：emoji 下方加中文，避免看不懂 emoji 在畫什麼
-  // 沒有 emoji：整張是中文字卡
-  const visual = word.emoji
+  // 都沒有：整張是中文字卡
+  const visual = imageUrl
+    ? `<span class="hunt-photo-wrap">
+         <img class="hunt-photo" src="${imageUrl}" alt="">
+         <span class="hunt-emoji-zh">${escapeHtml(word.zh)}</span>
+       </span>`
+    : word.emoji
     ? `<span class="hunt-emoji-wrap">
          <span class="hunt-emoji">${escapeHtml(word.emoji)}</span>
          <span class="hunt-emoji-zh">${escapeHtml(word.zh)}</span>
@@ -244,6 +252,6 @@ function showResult(state) {
     b.addEventListener('click', () => speak(b.dataset.speak));
   });
   state.root.querySelector('#play-again').addEventListener('click', () => {
-    startRound(state.root.parentElement, theme, words, settings);
+    startRound(state.root.parentElement, theme, words, settings, state.imageUrls);
   });
 }

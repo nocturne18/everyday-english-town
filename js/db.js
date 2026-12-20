@@ -73,6 +73,12 @@ export async function putOne(storeName, item) {
   return toPromise(db.transaction(storeName, 'readwrite').objectStore(storeName).put(item));
 }
 
+// 刪除一筆
+export async function deleteOne(storeName, key) {
+  const db = await openDb();
+  return toPromise(db.transaction(storeName, 'readwrite').objectStore(storeName).delete(key));
+}
+
 // 一次寫入多筆：全部成功才算成功（同一個 transaction）
 export async function putMany(storeName, items) {
   const db = await openDb();
