@@ -1,0 +1,12 @@
+{
+  "format": "eet-theme-v1",
+  "theme": {
+    "id": "pharmacy",
+    "name": "Pharmacy",
+    "nameZh": "藥局",
+    "icon": "💊",
+    "color": "#26A69A"
+  },
+  "words": [],
+  "dialogues": []
+}

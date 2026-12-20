@@ -1,0 +1,12 @@
+{
+  "format": "eet-theme-v1",
+  "theme": {
+    "id": "supermarket",
+    "name": "Supermarket",
+    "nameZh": "超市",
+    "icon": "🛒",
+    "color": "#43A047"
+  },
+  "words": [],
+  "dialogues": []
+}

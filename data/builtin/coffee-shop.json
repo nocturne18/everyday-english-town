@@ -1,0 +1,12 @@
+{
+  "format": "eet-theme-v1",
+  "theme": {
+    "id": "coffee-shop",
+    "name": "Coffee Shop",
+    "nameZh": "咖啡店",
+    "icon": "☕",
+    "color": "#8D6E63"
+  },
+  "words": [],
+  "dialogues": []
+}

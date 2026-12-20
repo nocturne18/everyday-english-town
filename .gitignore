@@ -1,0 +1,12 @@
+# Claude Code 的個人設定（不要上傳）
+.claude/settings.local.json
+
+# 系統與編輯器產生的檔案
+.DS_Store
+Thumbs.db
+__pycache__/
+*.log
+
+# 保險起見：任何放 key 的檔案都不要上傳（本專案的 key 只存在瀏覽器裡）
+.env
+*.key

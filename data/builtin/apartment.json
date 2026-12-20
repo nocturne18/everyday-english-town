@@ -1,0 +1,12 @@
+{
+  "format": "eet-theme-v1",
+  "theme": {
+    "id": "apartment",
+    "name": "Apartment",
+    "nameZh": "租屋",
+    "icon": "🏠",
+    "color": "#5C6BC0"
+  },
+  "words": [],
+  "dialogues": []
+}
