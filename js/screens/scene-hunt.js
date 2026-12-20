@@ -95,8 +95,13 @@ function itemHtml(word) {
   const rotate = Math.round(Math.random() * 16 - 8);  // -8～8 度
   const dx = Math.round(Math.random() * 10 - 5);      // -5～5 px
   const dy = Math.round(Math.random() * 10 - 5);
+  // 有 emoji：emoji 下方加中文，避免看不懂 emoji 在畫什麼
+  // 沒有 emoji：整張是中文字卡
   const visual = word.emoji
-    ? `<span class="hunt-emoji">${escapeHtml(word.emoji)}</span>`
+    ? `<span class="hunt-emoji-wrap">
+         <span class="hunt-emoji">${escapeHtml(word.emoji)}</span>
+         <span class="hunt-emoji-zh">${escapeHtml(word.zh)}</span>
+       </span>`
     : `<span class="hunt-text ${word.zh.length > 6 ? 'long' : ''}">${escapeHtml(word.zh)}</span>`;
   return `
     <button class="hunt-item" data-id="${escapeHtml(word.id)}"
