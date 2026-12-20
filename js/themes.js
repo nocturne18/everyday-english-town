@@ -9,10 +9,10 @@ import * as db from './db.js';
 // ⚠️ 修改 data/builtin/ 裡某個主題的內容後，要把這裡對應的 version +1，
 //    已經裝過 App 的手機才會重新匯入（答題紀錄會保留）。
 const BUILTIN_THEMES = [
-  { id: 'supermarket', version: 1 },
-  { id: 'pharmacy', version: 1 },
-  { id: 'coffee-shop', version: 1 },
-  { id: 'apartment', version: 1 },
+  { id: 'supermarket', version: 2 },
+  { id: 'pharmacy', version: 2 },
+  { id: 'coffee-shop', version: 2 },
+  { id: 'apartment', version: 2 },
 ];
 
 // 啟動時呼叫：資料庫裡沒有、或版本比較舊的內建主題，才去讀 JSON 匯入
