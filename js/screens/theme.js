@@ -36,7 +36,7 @@ export async function renderTheme(container, themeId) {
 
       <div class="game-buttons">
         <a class="big-btn" href="#/hunt/${encodeURIComponent(theme.id)}">🔍 場景尋寶 <small>聽英文，找出東西</small></a>
-        <button class="big-btn" disabled>💬 對話冒險 <small>階段 3 加入</small></button>
+        <a class="big-btn" href="#/dialogue/${encodeURIComponent(theme.id)}">💬 對話冒險 <small>選回覆，看對方反應</small></a>
       </div>
 
       <h2 class="section-title">📖 單字</h2>

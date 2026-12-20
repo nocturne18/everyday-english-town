@@ -4,6 +4,8 @@
 //   #/               → 城鎮地圖
 //   #/theme/pharmacy → 某個主題頁
 //   #/hunt/pharmacy  → 場景尋寶
+//   #/dialogue/pharmacy            → 對話列表
+//   #/dialogue/pharmacy/對話id      → 對話冒險
 //   #/settings       → 設定頁
 // 用 # 切換畫面的好處：手機的「返回」鍵可以自然回到上一個畫面。
 
@@ -12,6 +14,7 @@ import { renderMap } from './screens/map.js';
 import { renderTheme } from './screens/theme.js';
 import { renderSettings } from './screens/settings.js';
 import { renderSceneHunt } from './screens/scene-hunt.js';
+import { renderDialogue } from './screens/dialogue.js';
 
 const app = document.getElementById('app');
 
@@ -26,6 +29,9 @@ async function route() {
       await renderTheme(app, decodeURIComponent(parts[1]));
     } else if (parts[0] === 'hunt' && parts[1]) {
       await renderSceneHunt(app, decodeURIComponent(parts[1]));
+    } else if (parts[0] === 'dialogue' && parts[1]) {
+      // parts[2] 沒有的話（undefined）就顯示對話列表
+      await renderDialogue(app, decodeURIComponent(parts[1]), parts[2] && decodeURIComponent(parts[2]));
     } else if (parts[0] === 'settings') {
       renderSettings(app);
     } else {

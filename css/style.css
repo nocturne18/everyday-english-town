@@ -412,6 +412,131 @@ a.big-btn { text-decoration: none; }
 .result-score { font-size: 40px; font-weight: 800; color: var(--theme-color); filter: brightness(0.85); }
 .result-line { margin: 4px 0; }
 
+/* ===== 對話冒險 ===== */
+
+.page-title { font-size: 22px; margin: 4px 0; }
+
+/* 對話列表的卡片 */
+.dialogue-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  margin: 10px 0;
+  background: white;
+  border-radius: var(--radius);
+  border-left: 6px solid var(--theme-color);
+}
+.dialogue-card:active { transform: scale(0.98); }
+.dialogue-card-npc { font-size: 36px; }
+.dialogue-card-body { flex: 1; display: flex; flex-direction: column; }
+.dialogue-card-body small { color: var(--muted); }
+.dialogue-card-best { font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+/* 對方的頭像和名字 */
+.npc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0 12px;
+  padding: 10px 14px;
+  border-radius: var(--radius);
+  background: var(--theme-color);
+  color: white;
+}
+.npc-avatar { font-size: 40px; line-height: 1; }
+.npc-name { display: block; font-size: 17px; }
+.npc-title { opacity: 0.9; }
+
+/* 聊天泡泡 */
+.chat { display: flex; flex-direction: column; gap: 8px; }
+.bubble {
+  max-width: 85%;
+  padding: 10px 14px;
+  border-radius: 18px;
+  font-size: 17px;
+  animation: bubble-in 0.25s ease-out;
+}
+.bubble.npc { align-self: flex-start; background: white; border-bottom-left-radius: 4px; }
+.bubble.me { align-self: flex-end; background: var(--theme-color); color: white; border-bottom-right-radius: 4px; }
+.bubble.me.wrong { background: #E57373; }
+.bubble-tools { display: flex; gap: 6px; margin-top: 6px; }
+.bubble-zh { margin-top: 6px; font-size: 14px; color: var(--muted); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(8px); } }
+
+/* 泡泡裡的小按鈕（🔊、中文） */
+.mini-btn {
+  min-width: 36px;
+  height: 32px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 16px;
+  background: #F1F1F1;
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.bubble.me .mini-btn { background: rgba(255, 255, 255, 0.25); }
+
+/* 禮貌／口語標籤 */
+.style-tag {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 6px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.15);
+  font-size: 12px;
+  vertical-align: middle;
+}
+.alt-card .style-tag { background: #E0E0E0; }
+
+/* 選錯時的好笑結果 */
+.funny-card {
+  align-self: center;
+  max-width: 95%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #FFF8E1;
+  color: #6D4C00;
+  font-size: 15px;
+  text-align: center;
+  animation: bubble-in 0.25s ease-out;
+}
+
+/* 其他正確說法 */
+.alt-card {
+  align-self: stretch;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #E8F5E9;
+  font-size: 15px;
+  animation: bubble-in 0.25s ease-out;
+}
+.alt-title { font-weight: 700; color: #2E7D32; margin-bottom: 4px; }
+.alt-line { display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+
+/* 選項按鈕：大、好按 */
+.choices { margin-top: 14px; padding-bottom: 24px; }
+.choices-label { margin: 0 0 6px; color: var(--muted); font-size: 14px; }
+.choice-btn {
+  display: block;
+  width: 100%;
+  min-height: 56px;
+  margin-bottom: 10px;
+  padding: 12px 16px;
+  border: 2px solid var(--theme-color);
+  border-radius: var(--radius);
+  background: white;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.choice-btn:active { background: #F5F5F5; }
+.choice-btn:disabled { opacity: 0.4; text-decoration: line-through; border-color: #BDBDBD; cursor: not-allowed; }
+.next-btn { width: 100%; justify-content: center; }
+
+.dialogue-result { align-self: stretch; text-align: center; padding: 12px; background: white; border-radius: var(--radius); }
+
 /* 「有新版本」提示：固定在畫面下方 */
 .update-toast {
   position: fixed;

@@ -65,13 +65,13 @@ export async function importThemePack(pack, { builtIn = false, order = Date.now(
     };
   });
 
-  // 對話：id 加上主題前綴，避免不同主題撞名
-  const dialogues = pack.dialogues.map((d, index) => ({
-    ...d,
-    id: `${themeId}:${d.id}`,
-    themeId,
-    order: index,
-  }));
+  // 對話：id 加上主題前綴，避免不同主題撞名；保留原本的最佳成績 best
+  const oldDialogues = await db.getAllByTheme('dialogues', themeId);
+  const oldBestById = new Map(oldDialogues.map((d) => [d.id, d.best]));
+  const dialogues = pack.dialogues.map((d, index) => {
+    const id = `${themeId}:${d.id}`;
+    return { ...d, id, themeId, order: index, best: oldBestById.get(id) ?? null };
+  });
 
   await db.putOne('themes', theme);
   await db.putMany('words', words);

@@ -23,14 +23,24 @@ if (supported) {
   speechSynthesis.addEventListener('voiceschanged', pickVoice);
 }
 
-// 念出一段英文。rate：語速，1 是正常，0.9 稍慢比較好聽清楚
-export function speak(text, rate = 0.9) {
-  if (!supported) return false;
-  speechSynthesis.cancel(); // 先停掉還在念的，避免排隊
+// 建立一段要念的話
+function makeUtterance(text, rate) {
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = 'en-US';
   if (englishVoice) utterance.voice = englishVoice;
   utterance.rate = rate;
-  speechSynthesis.speak(utterance);
+  return utterance;
+}
+
+// 念出一段英文。rate：語速，1 是正常，0.9 稍慢比較好聽清楚
+export function speak(text, rate = 0.9) {
+  return speakAll([text], rate);
+}
+
+// 依序念出好幾段（例如：先念你選的回覆，再念對方的反應）
+export function speakAll(texts, rate = 0.9) {
+  if (!supported) return false;
+  speechSynthesis.cancel(); // 先停掉還在念的，避免跟舊的混在一起
+  texts.filter(Boolean).forEach((text) => speechSynthesis.speak(makeUtterance(text, rate)));
   return true;
 }

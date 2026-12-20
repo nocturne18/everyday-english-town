@@ -64,9 +64,9 @@ AI 插圖、實物圖鑑（拍照收集卡）、購物任務、反向猜字、�
 |---|---|---|
 | `themes` | `id` | 主題包的 theme 欄位 + `builtIn`、`version`、`order`（地圖順序） |
 | `words` | `id` = `主題id:英文slug`（例 `pharmacy:copay`） | 主題包的單字欄位 + `themeId`、`order`、`imageId`、`imageRef`、`imageSource`（`upload`/`pixabay`/`emoji`/`text`）、`stats: { correct, wrong, lastSeen, lastCorrect }` |
-| `dialogues` | `id` = `主題id:對話id` | 主題包的對話欄位 + `themeId`、`order` |
+| `dialogues` | `id` = `主題id:對話id` | 主題包的對話欄位 + `themeId`、`order`、`best`（最佳成績＝第一次就選對的步數，沒玩過是 `null`） |
 | `images` | `id` | 圖片 Blob（階段 4 起） |
 | `settings` | `key` | `{ key, value }`；目前的 key：`questionsPerRound`、`secondsPerQuestion`、`decayDays`（預設值見 `js/app-settings.js`） |
 
-- 匯入主題包一律透過 `js/themes.js` 的 `importThemePack()`；同 id 的單字會保留 `stats` 和自己上傳／圖庫的圖片
+- 匯入主題包一律透過 `js/themes.js` 的 `importThemePack()`；同 id 的單字會保留 `stats` 和自己上傳／圖庫的圖片，同 id 的對話會保留 `best`
 - 修改內建主題內容後，要把 `js/themes.js` 中 `BUILTIN_THEMES` 對應的 `version` +1
