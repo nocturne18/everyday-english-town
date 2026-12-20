@@ -29,4 +29,43 @@ AI 插圖、實物圖鑑（拍照收集卡）、購物任務、反向猜字、�
 - 資料格式有變動時，同步更新這份文件的「資料格式」段落
 
 ## 資料格式
-（第一階段完成後，由 Claude Code 填入單字、主題、對話的 JSON 結構）
+詳細說明與完整範例見 PLAN.md 第 5 節；內建主題範例見 `data/builtin/*.json`。
+
+### 主題包（交換格式：內建主題、Gemini、手動匯入共用）
+```json
+{
+  "format": "eet-theme-v1",
+  "theme": { "id": "pharmacy", "name": "Pharmacy", "nameZh": "藥局", "icon": "💊", "color": "#26A69A" },
+  "words": [
+    { "en": "copay", "zh": "定額自付費", "kind": "concept", "pos": "noun",
+      "example": "Your copay for this prescription is $10.", "exampleZh": "這張處方你要自付 10 美元。",
+      "noteZh": "（選填）用法或美國生活小提醒", "emoji": null, "imageQuery": null }
+  ],
+  "dialogues": [
+    { "id": "pick-up", "title": "Picking up a prescription",
+      "npc": { "name": "Pharmacist", "emoji": "🧑‍⚕️" },
+      "steps": [
+        { "npc": "Hi, are you picking up or dropping off?", "npcZh": "嗨，你是來領藥還是交處方？",
+          "choices": [
+            { "text": "Picking up.", "correct": true, "style": "casual", "reaction": "Okay!" },
+            { "text": "...", "correct": false, "reaction": "...", "funny": "中文的尷尬結果" }
+          ] }
+      ] }
+  ]
+}
+```
+- `kind`：`thing` / `action` / `concept`
+- `emoji`：不貼切就 `null`；`zh` 盡量簡短（會顯示在中文字卡上），補充說明放 `noteZh`
+- 對話：每步 3 個選項、至少 1 個 `correct: true`；`style`（`polite` / `casual`）選填；錯誤選項要有 `funny`
+
+### IndexedDB（資料庫名稱 `everyday-english-town`，見 `js/db.js`）
+| 資料表 | key | 內容 |
+|---|---|---|
+| `themes` | `id` | 主題包的 theme 欄位 + `builtIn`、`version`、`order`（地圖順序） |
+| `words` | `id` = `主題id:英文slug`（例 `pharmacy:copay`） | 主題包的單字欄位 + `themeId`、`order`、`imageId`、`imageRef`、`imageSource`（`upload`/`pixabay`/`emoji`/`text`）、`stats: { correct, wrong, lastSeen }` |
+| `dialogues` | `id` = `主題id:對話id` | 主題包的對話欄位 + `themeId`、`order` |
+| `images` | `id` | 圖片 Blob（階段 4 起） |
+| `settings` | `key` | 設定值（階段 5 起） |
+
+- 匯入主題包一律透過 `js/themes.js` 的 `importThemePack()`；同 id 的單字會保留 `stats` 和自己上傳／圖庫的圖片
+- 修改內建主題內容後，要把 `js/themes.js` 中 `BUILTIN_THEMES` 對應的 `version` +1

@@ -7,6 +7,174 @@
     "icon": "☕",
     "color": "#8D6E63"
   },
-  "words": [],
-  "dialogues": []
+  "words": [
+    { "en": "barista", "zh": "咖啡師", "kind": "thing", "pos": "noun",
+      "example": "The barista wrote my name wrong again.", "exampleZh": "咖啡師又把我的名字寫錯了。",
+      "emoji": null, "imageQuery": "barista making coffee" },
+    { "en": "oat milk", "zh": "燕麥奶", "kind": "thing", "pos": "noun",
+      "example": "Can I get that with oat milk?", "exampleZh": "可以換燕麥奶嗎？",
+      "noteZh": "換植物奶常要加價（usually 50¢–80¢ extra）。", "emoji": null, "imageQuery": "oat milk carton" },
+    { "en": "half-and-half", "zh": "奶精（半奶半鮮奶油）", "kind": "thing", "pos": "noun",
+      "example": "The half-and-half is at the condiment bar.", "exampleZh": "奶精在調味區。",
+      "noteZh": "美國最常見的咖啡奶，一半牛奶一半鮮奶油。", "emoji": null, "imageQuery": "half and half creamer" },
+    { "en": "drip coffee", "zh": "濾泡咖啡（美式黑咖啡）", "kind": "thing", "pos": "noun",
+      "example": "Just a medium drip coffee, please.", "exampleZh": "一杯中杯濾泡咖啡，謝謝。",
+      "noteZh": "很多店直接說 brewed coffee 或 house coffee。", "emoji": "☕", "imageQuery": "drip coffee" },
+    { "en": "cold brew", "zh": "冷萃咖啡", "kind": "thing", "pos": "noun",
+      "example": "Cold brew is less bitter than iced coffee.", "exampleZh": "冷萃咖啡比冰咖啡不苦。",
+      "emoji": null, "imageQuery": "cold brew coffee" },
+    { "en": "cup sleeve", "zh": "杯套", "kind": "thing", "pos": "noun",
+      "example": "Could I get a sleeve? It's really hot.", "exampleZh": "可以給我杯套嗎？很燙。",
+      "emoji": null, "imageQuery": "coffee cup sleeve" },
+    { "en": "stir stick", "zh": "攪拌棒", "kind": "thing", "pos": "noun",
+      "example": "The stir sticks are next to the sugar.", "exampleZh": "攪拌棒在糖旁邊。",
+      "emoji": null, "imageQuery": "coffee stir stick" },
+    { "en": "pastry case", "zh": "糕點櫃", "kind": "thing", "pos": "noun",
+      "example": "Everything in the pastry case is baked this morning.", "exampleZh": "糕點櫃裡的東西都是今天早上烤的。",
+      "emoji": null, "imageQuery": "pastry display case cafe" },
+    { "en": "condiment bar", "zh": "調味自助區", "kind": "thing", "pos": "noun",
+      "example": "You can add milk and sugar at the condiment bar.", "exampleZh": "牛奶和糖可以去調味區自己加。",
+      "emoji": null, "imageQuery": "coffee condiment bar" },
+    { "en": "tip screen", "zh": "小費螢幕", "kind": "thing", "pos": "noun",
+      "example": "The tip screen asks for 20% on a two-dollar coffee.", "exampleZh": "一杯兩塊的咖啡，小費螢幕竟然建議給 20%。",
+      "noteZh": "外帶不給或給少都很常見，可以按 No tip / Custom。", "emoji": null, "imageQuery": "tablet payment tip screen" },
+    { "en": "pickup counter", "zh": "取餐台", "kind": "thing", "pos": "noun",
+      "example": "Your drink will be ready at the pickup counter.", "exampleZh": "飲料做好會放在取餐台。",
+      "emoji": null, "imageQuery": "coffee shop pickup counter" },
+    { "en": "order ahead", "zh": "先在線上點餐", "kind": "action", "pos": "verb phrase",
+      "example": "I always order ahead on the app to skip the line.", "exampleZh": "我都先用 App 點好，不用排隊。",
+      "emoji": null, "imageQuery": null },
+    { "en": "warm it up", "zh": "（幫我）加熱", "kind": "action", "pos": "verb phrase",
+      "example": "Do you want me to warm it up for you?", "exampleZh": "要幫你加熱嗎？",
+      "noteZh": "點糕點時店員常會問。", "emoji": null, "imageQuery": null },
+    { "en": "grab a table", "zh": "去佔位子", "kind": "action", "pos": "verb phrase",
+      "example": "I'll grab a table while you order.", "exampleZh": "你點餐，我去找位子。",
+      "emoji": null, "imageQuery": "cafe table" },
+    { "en": "top off", "zh": "加滿", "kind": "action", "pos": "phrasal verb",
+      "example": "Could you top off my coffee?", "exampleZh": "可以幫我把咖啡加滿嗎？",
+      "noteZh": "有些店的 drip coffee 可以免費或便宜續杯。", "emoji": null, "imageQuery": null },
+    { "en": "decaf", "zh": "低咖啡因", "kind": "concept", "pos": "adjective / noun",
+      "example": "It's late. I'll have a decaf latte.", "exampleZh": "很晚了，我要低咖啡因拿鐵。",
+      "noteZh": "decaffeinated 的簡稱，念 DEE-caf。", "emoji": null, "imageQuery": null },
+    { "en": "extra shot", "zh": "多加一份濃縮", "kind": "concept", "pos": "noun",
+      "example": "Can I add an extra shot? I'm so tired.", "exampleZh": "可以多加一份濃縮嗎？我好累。",
+      "emoji": null, "imageQuery": null },
+    { "en": "room for cream", "zh": "留空間加奶", "kind": "concept", "pos": "phrase",
+      "example": "Medium drip, with room for cream, please.", "exampleZh": "中杯濾泡咖啡，留點空間加奶，謝謝。",
+      "noteZh": "店員也會主動問：Room for cream?", "emoji": null, "imageQuery": null },
+    { "en": "pump", "zh": "（糖漿）一壓", "kind": "concept", "pos": "noun",
+      "example": "Just two pumps of vanilla, please.", "exampleZh": "香草糖漿兩壓就好。",
+      "noteZh": "想要少甜就說少幾 pump。", "emoji": null, "imageQuery": null },
+    { "en": "the usual", "zh": "老樣子", "kind": "concept", "pos": "phrase",
+      "example": "Hey, Sam! The usual?", "exampleZh": "嘿，Sam！老樣子嗎？",
+      "emoji": null, "imageQuery": null },
+    { "en": "For here or to go?", "zh": "內用還是外帶？", "kind": "concept", "pos": "phrase",
+      "example": "For here or to go? — To go, please.", "exampleZh": "內用還是外帶？——外帶，謝謝。",
+      "emoji": null, "imageQuery": null },
+    { "en": "Can I get a name for the order?", "zh": "請問訂單要用什麼名字？", "kind": "concept", "pos": "phrase",
+      "example": "Can I get a name for the order? — Sure, it's Sam.", "exampleZh": "訂單要用什麼名字？——Sam。",
+      "noteZh": "名字難念的話，很多人會報一個簡單的英文名。", "emoji": null, "imageQuery": null }
+  ],
+  "dialogues": [
+    {
+      "id": "ordering",
+      "title": "Ordering a drink",
+      "npc": { "name": "Barista", "emoji": "🧑‍🍳" },
+      "steps": [
+        {
+          "npc": "Hi! What can I get started for you?",
+          "npcZh": "嗨！要幫你點什麼？",
+          "choices": [
+            { "text": "Hi, could I get a large iced latte with oat milk, please?", "correct": true, "style": "polite",
+              "reaction": "Of course!" },
+            { "text": "Can I get a large oat milk iced latte?", "correct": true, "style": "casual",
+              "reaction": "You got it." },
+            { "text": "Give me coffee.", "correct": false,
+              "reaction": "...Sure. What kind?",
+              "funny": "語氣像在搶劫咖啡店，後面的客人默默退後一步。" }
+          ]
+        },
+        {
+          "npc": "Do you want any syrup in that? We have vanilla, caramel, and hazelnut.",
+          "npcZh": "要加糖漿嗎？有香草、焦糖和榛果。",
+          "choices": [
+            { "text": "Just one pump of vanilla, please.", "correct": true, "style": "polite",
+              "reaction": "One pump of vanilla, got it." },
+            { "text": "Nah, I'm good.", "correct": true, "style": "casual", "reaction": "Cool." },
+            { "text": "Can I get it sugar-free but extra sweet?", "correct": false,
+              "reaction": "Uh... I'll see what I can do. 😅",
+              "funny": "無糖但要超甜，咖啡師的大腦當機了。" }
+          ]
+        },
+        {
+          "npc": "For here or to go?",
+          "npcZh": "內用還是外帶？",
+          "choices": [
+            { "text": "To go, please.", "correct": true, "reaction": "Sounds good." },
+            { "text": "For here.", "correct": true, "reaction": "Sure, I'll put it in a glass." },
+            { "text": "I'm from Taiwan.", "correct": false,
+              "reaction": "Oh, cool! ...But is the drink for here or to go?",
+              "funny": "你以為對方在問你從哪裡來。" }
+          ]
+        },
+        {
+          "npc": "Can I get a name for the order?",
+          "npcZh": "訂單要用什麼名字？",
+          "choices": [
+            { "text": "Sure, it's Sam.", "correct": true, "style": "polite",
+              "reaction": "Thanks, Sam! It'll be ready at the pickup counter." },
+            { "text": "Sam.", "correct": true, "style": "casual",
+              "reaction": "Got it! Pickup's at the end of the counter." },
+            { "text": "My name is not important.", "correct": false,
+              "reaction": "Uh... I kind of need it to call out your order. 😅",
+              "funny": "你神秘地拒絕報名字，飲料做好時沒人知道是誰的。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wrong-order",
+      "title": "Fixing an order",
+      "npc": { "name": "Barista", "emoji": "🧑‍🍳" },
+      "steps": [
+        {
+          "npc": "Large iced latte with whole milk for Sam!",
+          "npcZh": "Sam 的大杯全脂鮮奶冰拿鐵好囉！（但你點的是燕麥奶）",
+          "choices": [
+            { "text": "Sorry, I think I ordered it with oat milk. Could you double-check?", "correct": true, "style": "polite",
+              "reaction": "Oh, I'm so sorry! Let me remake that for you." },
+            { "text": "Hey, I think this was supposed to be oat milk?", "correct": true, "style": "casual",
+              "reaction": "Oops, my bad! I'll remake it." },
+            { "text": "This is wrong. I want to speak to your manager.", "correct": false,
+              "reaction": "Oh... okay. I was just going to remake it. 😬",
+              "funny": "一杯拿錯奶的拿鐵，被你直接升級成客訴事件。" }
+          ]
+        },
+        {
+          "npc": "Here you go, oat milk this time. Sorry about that!",
+          "npcZh": "來，這次是燕麥奶。剛剛不好意思！",
+          "choices": [
+            { "text": "No worries at all. Thanks for fixing it!", "correct": true, "style": "polite",
+              "reaction": "Of course!" },
+            { "text": "All good, thanks!", "correct": true, "style": "casual", "reaction": "Enjoy!" },
+            { "text": "It's okay, but I will remember your face.", "correct": false,
+              "reaction": "...That's a little scary.",
+              "funny": "你本來想表示大方，聽起來卻像在下戰帖。" }
+          ]
+        },
+        {
+          "npc": "Want a croissant with that? I can warm it up for you.",
+          "npcZh": "要不要配個可頌？我可以幫你加熱。",
+          "choices": [
+            { "text": "Sure, I'll take one. Could you warm it up, please?", "correct": true, "style": "polite",
+              "reaction": "Absolutely, it'll just be a minute." },
+            { "text": "Nah, just the coffee today.", "correct": true, "style": "casual", "reaction": "No problem!" },
+            { "text": "Yes, please warm me up.", "correct": false,
+              "reaction": "Uh... I can warm up the croissant? 😳",
+              "funny": "少了一個 it，你等於請咖啡師幫你取暖。" }
+          ]
+        }
+      ]
+    }
+  ]
 }

@@ -191,6 +191,72 @@ a { color: inherit; text-decoration: none; }
 .big-btn small { font-size: 13px; font-weight: 400; opacity: 0.9; }
 .big-btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
+.theme-hero-count { margin-top: 6px !important; font-size: 14px; }
+
+/* ===== 單字列表 ===== */
+
+.section-title { font-size: 18px; margin: 8px 0; }
+
+.word-list { list-style: none; padding: 0; margin: 0; }
+
+.word-row {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: white;
+  border-radius: var(--radius);
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+/* 左邊的圖：固定 56×56 的方格 */
+.word-visual { flex: 0 0 56px; height: 56px; display: grid; place-items: center; }
+.word-emoji { font-size: 40px; line-height: 1; }
+
+/* 中文字卡：沒有 emoji 也沒有照片時使用 */
+.text-card {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--theme-color);
+  color: white;
+  font-weight: 700;
+  font-size: 15px;
+  line-height: 1.2;
+  text-align: center;
+  word-break: break-all;
+}
+.text-card.long { font-size: 11px; }
+
+.word-body { flex: 1; min-width: 0; } /* min-width:0 讓長句子可以換行 */
+.word-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.word-en { font-size: 19px; font-weight: 700; }
+.word-zh { color: #444; }
+.word-note { font-size: 13px; color: #8D6E00; background: #FFF8E1; border-radius: 6px; padding: 4px 8px; margin: 4px 0; }
+.word-example { display: flex; gap: 4px; align-items: flex-start; margin-top: 6px; font-size: 15px; font-style: italic; }
+.word-example-zh { font-size: 13px; color: var(--muted); padding-left: 32px; }
+
+.kind-badge { font-size: 11px; padding: 1px 6px; border-radius: 8px; color: white; }
+.kind-thing { background: #7CB342; }
+.kind-action { background: #FB8C00; }
+.kind-concept { background: #8E24AA; }
+
+/* 發音按鈕：右邊的大按鈕 44px，例句前的小按鈕 28px */
+.speak-btn {
+  flex: 0 0 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: #F1F1F1;
+  font-size: 20px;
+  cursor: pointer;
+}
+.speak-btn:active { background: #E0E0E0; }
+.speak-btn.small { flex-basis: 28px; width: 28px; height: 28px; font-size: 14px; background: transparent; }
+
 .card {
   background: white;
   border-radius: var(--radius);

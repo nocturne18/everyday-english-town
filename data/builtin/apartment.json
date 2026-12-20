@@ -7,6 +7,185 @@
     "icon": "🏠",
     "color": "#5C6BC0"
   },
-  "words": [],
-  "dialogues": []
+  "words": [
+    { "en": "landlord", "zh": "房東", "kind": "thing", "pos": "noun",
+      "example": "I texted my landlord about the leak.", "exampleZh": "我傳訊息跟房東說漏水的事。",
+      "noteZh": "大型公寓多半由管理公司（property management）負責。", "emoji": null, "imageQuery": "landlord handing keys" },
+    { "en": "tenant", "zh": "房客", "kind": "thing", "pos": "noun",
+      "example": "The previous tenant left a lot of stuff behind.", "exampleZh": "前一個房客留下一堆東西。",
+      "emoji": null, "imageQuery": null },
+    { "en": "leasing office", "zh": "租賃辦公室", "kind": "thing", "pos": "noun",
+      "example": "Packages over a certain size go to the leasing office.", "exampleZh": "超過一定大小的包裹會送到租賃辦公室。",
+      "noteZh": "公寓社區的管理處，繳租、報修、看房都在這裡。", "emoji": null, "imageQuery": "apartment leasing office" },
+    { "en": "smoke detector", "zh": "煙霧偵測器", "kind": "thing", "pos": "noun",
+      "example": "The smoke detector keeps chirping. I think the battery's low.", "exampleZh": "煙霧偵測器一直嗶嗶叫，應該是電池快沒電了。",
+      "emoji": null, "imageQuery": "smoke detector ceiling" },
+    { "en": "thermostat", "zh": "溫控器", "kind": "thing", "pos": "noun",
+      "example": "Can you turn down the thermostat? It's freezing.", "exampleZh": "可以把溫度調低一點嗎？好冷。",
+      "noteZh": "美國的溫控器用華氏，室內常設 68–72°F。", "emoji": null, "imageQuery": "home thermostat" },
+    { "en": "garbage disposal", "zh": "廚餘處理機", "kind": "thing", "pos": "noun",
+      "example": "Don't put rice down the garbage disposal.", "exampleZh": "不要把米飯丟進廚餘處理機。",
+      "noteZh": "裝在水槽下面，開關常在水槽旁的牆上。", "emoji": null, "imageQuery": "garbage disposal sink" },
+    { "en": "laundry room", "zh": "洗衣間", "kind": "thing", "pos": "noun",
+      "example": "The laundry room is on the first floor.", "exampleZh": "洗衣間在一樓。",
+      "noteZh": "有 in-unit laundry 就代表房間內有洗衣機。", "emoji": null, "imageQuery": "apartment laundry room" },
+    { "en": "package locker", "zh": "包裹櫃", "kind": "thing", "pos": "noun",
+      "example": "I got a code for the package locker.", "exampleZh": "我收到包裹櫃的取件碼了。",
+      "emoji": null, "imageQuery": "package locker" },
+    { "en": "breaker box", "zh": "電箱", "kind": "thing", "pos": "noun",
+      "example": "The power went out in the kitchen. Check the breaker box.", "exampleZh": "廚房停電了，去看一下電箱。",
+      "noteZh": "跳電叫 trip a breaker；把開關扳回去叫 reset the breaker。", "emoji": null, "imageQuery": "circuit breaker box" },
+    { "en": "tour the unit", "zh": "看房", "kind": "action", "pos": "verb phrase",
+      "example": "Can I tour the unit this weekend?", "exampleZh": "這週末可以去看房嗎？",
+      "emoji": null, "imageQuery": "apartment tour" },
+    { "en": "sign the lease", "zh": "簽租約", "kind": "action", "pos": "verb phrase",
+      "example": "We're signing the lease on Friday.", "exampleZh": "我們星期五簽租約。",
+      "emoji": "✍️", "imageQuery": "signing lease contract" },
+    { "en": "renew the lease", "zh": "續約", "kind": "action", "pos": "verb phrase",
+      "example": "They raised the rent when I renewed my lease.", "exampleZh": "我續約的時候他們漲房租了。",
+      "emoji": null, "imageQuery": null },
+    { "en": "break the lease", "zh": "提前解約", "kind": "action", "pos": "verb phrase",
+      "example": "Breaking the lease will cost me two months' rent.", "exampleZh": "提前解約要賠兩個月房租。",
+      "emoji": null, "imageQuery": null },
+    { "en": "submit a maintenance request", "zh": "提交報修單", "kind": "action", "pos": "verb phrase",
+      "example": "Just submit a maintenance request through the portal.", "exampleZh": "直接在住戶網站上提交報修單就好。",
+      "noteZh": "很多公寓有 resident portal（住戶網站或 App）可以報修、繳租。", "emoji": null, "imageQuery": null },
+    { "en": "unclog the drain", "zh": "疏通排水管", "kind": "action", "pos": "verb phrase",
+      "example": "I used a plunger to unclog the drain.", "exampleZh": "我用馬桶吸把排水管疏通了。",
+      "emoji": "🪠", "imageQuery": "plunger unclog drain" },
+    { "en": "lease", "zh": "租約", "kind": "concept", "pos": "noun",
+      "example": "My lease is up in August.", "exampleZh": "我的租約八月到期。",
+      "noteZh": "常見 12-month lease；month-to-month 是按月租、可隨時退租。", "emoji": null, "imageQuery": null },
+    { "en": "security deposit", "zh": "押金", "kind": "concept", "pos": "noun",
+      "example": "I got my full security deposit back.", "exampleZh": "我的押金全拿回來了。",
+      "noteZh": "退租時房東可以扣掉超過正常耗損（normal wear and tear）的修繕費。", "emoji": null, "imageQuery": null },
+    { "en": "utilities", "zh": "水電瓦斯等費用", "kind": "concept", "pos": "noun",
+      "example": "Utilities run about $150 a month.", "exampleZh": "水電瓦斯一個月大約 150 美元。",
+      "emoji": null, "imageQuery": null },
+    { "en": "renter's insurance", "zh": "租屋保險", "kind": "concept", "pos": "noun",
+      "example": "Our complex requires renter's insurance.", "exampleZh": "我們社區規定要保租屋保險。",
+      "noteZh": "保障你的個人物品和責任，一個月大約 10–20 美元。", "emoji": null, "imageQuery": null },
+    { "en": "late fee", "zh": "滯納金", "kind": "concept", "pos": "noun",
+      "example": "Rent is due on the 1st, and there's a $50 late fee after the 5th.", "exampleZh": "房租每月 1 號要繳，5 號之後要收 50 美元滯納金。",
+      "emoji": null, "imageQuery": null },
+    { "en": "prorated rent", "zh": "按日計算的房租", "kind": "concept", "pos": "noun",
+      "example": "Since I'm moving in on the 15th, my first month's rent is prorated.", "exampleZh": "因為我 15 號入住，第一個月房租按天數計算。",
+      "emoji": null, "imageQuery": null },
+    { "en": "sublet", "zh": "轉租", "kind": "concept", "pos": "noun / verb",
+      "example": "I'm subletting my room for the summer.", "exampleZh": "我暑假要把房間轉租出去。",
+      "noteZh": "多數租約規定轉租要先經過房東同意。", "emoji": null, "imageQuery": null },
+    { "en": "pet-friendly", "zh": "可以養寵物的", "kind": "concept", "pos": "adjective",
+      "example": "Is the building pet-friendly?", "exampleZh": "這棟可以養寵物嗎？",
+      "noteZh": "常另外收 pet deposit 和每月 pet rent。", "emoji": "🐶", "imageQuery": null },
+    { "en": "Are utilities included?", "zh": "房租有含水電嗎？", "kind": "concept", "pos": "phrase",
+      "example": "The rent sounds good. Are utilities included?", "exampleZh": "房租聽起來不錯，有含水電嗎？",
+      "emoji": null, "imageQuery": null }
+  ],
+  "dialogues": [
+    {
+      "id": "tour",
+      "title": "Touring an apartment",
+      "npc": { "name": "Leasing agent", "emoji": "🧑‍💼" },
+      "steps": [
+        {
+          "npc": "Hi! Thanks for coming in. Are you here to tour the one-bedroom?",
+          "npcZh": "嗨！謝謝你過來。你是來看一房的那間嗎？",
+          "choices": [
+            { "text": "Yes, I scheduled a tour for two o'clock.", "correct": true, "style": "polite",
+              "reaction": "Perfect, let me grab the keys." },
+            { "text": "Yep, that's me!", "correct": true, "style": "casual",
+              "reaction": "Great, let's go take a look." },
+            { "text": "Yes. I want to live here forever.", "correct": false,
+              "reaction": "Ha... maybe let's see the unit first?",
+              "funny": "你連房間都還沒看就宣誓終身入住，仲介笑得有點緊張。" }
+          ]
+        },
+        {
+          "npc": "So the rent is $1,650 a month. Do you have any questions?",
+          "npcZh": "房租是每月 1,650 美元。有什麼問題嗎？",
+          "choices": [
+            { "text": "Yes. Are utilities included in the rent?", "correct": true, "style": "polite",
+              "reaction": "Water and trash are included, but electricity is separate." },
+            { "text": "What about utilities? Included?", "correct": true, "style": "casual",
+              "reaction": "Water and trash, yes. Electric, no." },
+            { "text": "Is that $1,650 for the whole year?", "correct": false,
+              "reaction": "Ha, I wish! That's per month.",
+              "funny": "你以為撿到大便宜，其實是每個月。" }
+          ]
+        },
+        {
+          "npc": "We also require a security deposit equal to one month's rent.",
+          "npcZh": "另外要付一個月房租的押金。",
+          "choices": [
+            { "text": "Got it. Is the deposit refundable when I move out?", "correct": true, "style": "polite",
+              "reaction": "Yes, as long as there's no damage beyond normal wear and tear." },
+            { "text": "Okay. Do I get that back later?", "correct": true, "style": "casual",
+              "reaction": "Yep, if the place is in good shape." },
+            { "text": "Okay, so I can break anything up to $1,650?", "correct": false,
+              "reaction": "...That's not how it works. 😬",
+              "funny": "你把押金當成「破壞額度」，仲介默默把你標記成高風險房客。" }
+          ]
+        },
+        {
+          "npc": "Are you planning on moving in on the first of the month?",
+          "npcZh": "你打算月初搬進來嗎？",
+          "choices": [
+            { "text": "Ideally, yes. But would the rent be prorated if I moved in mid-month?", "correct": true, "style": "polite",
+              "reaction": "Yes, we'd prorate the first month for you." },
+            { "text": "Yeah, the first works for me.", "correct": true, "style": "casual",
+              "reaction": "Great! I'll send over the lease to sign." },
+            { "text": "I can move in tonight if you give me the keys.", "correct": false,
+              "reaction": "Whoa, we need to run a background check first!",
+              "funny": "你急到想當晚就搬進來，仲介把鑰匙握得更緊了。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "maintenance",
+      "title": "Calling maintenance",
+      "npc": { "name": "Maintenance tech", "emoji": "🧑‍🔧" },
+      "steps": [
+        {
+          "npc": "Hi, this is maintenance. What seems to be the problem?",
+          "npcZh": "你好，這裡是維修部。有什麼問題嗎？",
+          "choices": [
+            { "text": "Hi, my kitchen sink is clogged, and the garbage disposal isn't working.", "correct": true, "style": "polite",
+              "reaction": "Okay, got it." },
+            { "text": "My sink's clogged and the disposal's dead.", "correct": true, "style": "casual",
+              "reaction": "Okay." },
+            { "text": "My kitchen is sick.", "correct": false,
+              "reaction": "Sick? Like... there's a smell? Or a leak?",
+              "funny": "中文直譯，維修人員以為你家廚房需要看醫生。" }
+          ]
+        },
+        {
+          "npc": "Did you try the reset button under the sink?",
+          "npcZh": "你試過水槽下面的重設按鈕了嗎？",
+          "choices": [
+            { "text": "Yes, I did, but it still won't turn on.", "correct": true, "style": "polite",
+              "reaction": "Alright, I'll put in a work order and come take a look." },
+            { "text": "Yeah, didn't help.", "correct": true, "style": "casual",
+              "reaction": "Okay, I'll come by." },
+            { "text": "I pressed every button in the apartment.", "correct": false,
+              "reaction": "Uh... including the smoke detector? 😳",
+              "funny": "你把整間屋子的按鈕都按過一遍，煙霧警報器剛剛也叫了。" }
+          ]
+        },
+        {
+          "npc": "I can come by tomorrow between 10 and 2. Is it okay if I enter while you're not home?",
+          "npcZh": "我明天 10 點到 2 點之間可以過去。你不在家的話，我可以直接進去嗎？",
+          "choices": [
+            { "text": "That works. Yes, you have permission to enter.", "correct": true, "style": "polite",
+              "reaction": "Great, I'll leave a note when I'm done." },
+            { "text": "Sure, that's fine. Thanks!", "correct": true, "style": "casual",
+              "reaction": "No problem. See you tomorrow." },
+            { "text": "Only if you bring snacks.", "correct": false,
+              "reaction": "Ha... I'll bring a wrench.",
+              "funny": "維修人員是來修水槽的，不是來你家作客。" }
+          ]
+        }
+      ]
+    }
+  ]
 }

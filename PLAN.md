@@ -1,6 +1,6 @@
 # Everyday English Town — 開發計畫
 
-> 狀態：計畫第 2 版（2026-12-20）。階段 0 程式完成，等待部署到 GitHub Pages。
+> 狀態：計畫第 2 版（2026-12-20）。階段 0、1 完成（2026-12-21）。下一步：階段 2。
 
 ---
 
@@ -52,6 +52,7 @@ everyday-english-town/
 │  ├─ version.js           # 版本號（每次部署 +1，設定頁會顯示）
 │  ├─ utils.js             # 共用小工具（例如把文字安全地放進 HTML）
 │  ├─ db.js                # IndexedDB 存取
+│  ├─ themes.js            # 載入內建主題、匯入主題包、列出主題
 │  ├─ review.js            # 加權抽題、熟練度與衰退計算
 │  ├─ speech.js            # 發音
 │  ├─ backup.js            # 匯出／匯入、主題包驗證
@@ -207,6 +208,8 @@ everyday-english-town/
 
 欄位說明：
 - `kind`：`thing` / `action` / `concept`。
+- `zh`：盡量簡短，因為會顯示在中文字卡上。
+- `noteZh`（選填）：用法說明或美國生活小提醒，例如「Buy One, Get One 的縮寫」。
 - `emoji`：不貼切就 `null`，不硬塞。
 - `imageQuery`：給圖庫的搜尋字（有些單字直接搜會搜到怪圖）；抽象字可為 `null`。
 - 對話選項：

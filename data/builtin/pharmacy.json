@@ -7,6 +7,181 @@
     "icon": "💊",
     "color": "#26A69A"
   },
-  "words": [],
-  "dialogues": []
+  "words": [
+    { "en": "pharmacist", "zh": "藥師", "kind": "thing", "pos": "noun",
+      "example": "You can ask the pharmacist about side effects.", "exampleZh": "副作用的問題可以問藥師。",
+      "emoji": "🧑‍⚕️", "imageQuery": "pharmacist" },
+    { "en": "pill bottle", "zh": "藥罐", "kind": "thing", "pos": "noun",
+      "example": "The instructions are on the pill bottle label.", "exampleZh": "用法寫在藥罐的標籤上。",
+      "emoji": "💊", "imageQuery": "prescription pill bottle" },
+    { "en": "drive-thru window", "zh": "得來速取藥窗口", "kind": "thing", "pos": "noun",
+      "example": "I usually pick up my prescriptions at the drive-thru window.", "exampleZh": "我通常在得來速窗口領藥。",
+      "noteZh": "CVS、Walgreens 很多分店都有，不用下車就能領藥。", "emoji": null, "imageQuery": "pharmacy drive thru" },
+    { "en": "child-proof cap", "zh": "兒童安全瓶蓋", "kind": "thing", "pos": "noun",
+      "example": "I can never open these child-proof caps.", "exampleZh": "這種兒童安全瓶蓋我永遠打不開。",
+      "noteZh": "要邊壓邊轉才打得開。也可以請藥局給你 easy-open cap。", "emoji": null, "imageQuery": "child proof cap pill bottle" },
+    { "en": "pill organizer", "zh": "分裝藥盒", "kind": "thing", "pos": "noun",
+      "example": "A pill organizer helps me remember my meds.", "exampleZh": "分裝藥盒讓我記得吃藥。",
+      "emoji": null, "imageQuery": "weekly pill organizer" },
+    { "en": "insurance card", "zh": "保險卡", "kind": "thing", "pos": "noun",
+      "example": "Can I see your insurance card, please?", "exampleZh": "可以看一下你的保險卡嗎？",
+      "emoji": null, "imageQuery": "health insurance card" },
+    { "en": "cough drops", "zh": "喉糖", "kind": "thing", "pos": "noun",
+      "example": "These cough drops really help with a sore throat.", "exampleZh": "這種喉糖對喉嚨痛很有效。",
+      "emoji": null, "imageQuery": "cough drops lozenges" },
+    { "en": "nasal spray", "zh": "鼻噴劑", "kind": "thing", "pos": "noun",
+      "example": "Use the nasal spray twice a day.", "exampleZh": "鼻噴劑一天用兩次。",
+      "emoji": null, "imageQuery": "nasal spray" },
+    { "en": "flu shot", "zh": "流感疫苗", "kind": "thing", "pos": "noun",
+      "example": "You can get a flu shot here, no appointment needed.", "exampleZh": "在這裡可以打流感疫苗，不用預約。",
+      "noteZh": "美國藥局可以直接打疫苗，通常保險全額給付。", "emoji": "💉", "imageQuery": "flu shot vaccine" },
+    { "en": "pain reliever", "zh": "止痛藥", "kind": "thing", "pos": "noun",
+      "example": "Do you have a pain reliever that won't upset my stomach?", "exampleZh": "有不傷胃的止痛藥嗎？",
+      "noteZh": "常見：Tylenol（acetaminophen）、Advil（ibuprofen）。", "emoji": null, "imageQuery": "pain reliever tablets" },
+    { "en": "fill a prescription", "zh": "（藥局）配處方藥", "kind": "action", "pos": "verb phrase",
+      "example": "It'll take about 20 minutes to fill your prescription.", "exampleZh": "配你的處方大約要 20 分鐘。",
+      "emoji": null, "imageQuery": "pharmacist filling prescription" },
+    { "en": "drop off a prescription", "zh": "交處方箋", "kind": "action", "pos": "verb phrase",
+      "example": "I'd like to drop off a prescription.", "exampleZh": "我要交處方箋。",
+      "noteZh": "現在多半是醫生直接電子傳給藥局，你只要去領。", "emoji": null, "imageQuery": null },
+    { "en": "pick up a prescription", "zh": "領藥", "kind": "action", "pos": "verb phrase",
+      "example": "I'm here to pick up a prescription.", "exampleZh": "我來領藥。",
+      "emoji": null, "imageQuery": "pharmacy pickup counter" },
+    { "en": "transfer a prescription", "zh": "把處方轉到別家藥局", "kind": "action", "pos": "verb phrase",
+      "example": "Can I transfer my prescription from Walgreens?", "exampleZh": "可以把我在 Walgreens 的處方轉過來嗎？",
+      "emoji": null, "imageQuery": null },
+    { "en": "take with food", "zh": "隨餐服用", "kind": "action", "pos": "phrase",
+      "example": "Take one tablet twice a day with food.", "exampleZh": "一天兩次，每次一錠，隨餐服用。",
+      "emoji": null, "imageQuery": null },
+    { "en": "copay", "zh": "定額自付費", "kind": "concept", "pos": "noun",
+      "example": "Your copay for this prescription is $10.", "exampleZh": "這張處方你要自付 10 美元。",
+      "noteZh": "每次看病或領藥固定要付的金額，其餘由保險付。", "emoji": null, "imageQuery": null },
+    { "en": "refill", "zh": "續領（處方藥）", "kind": "concept", "pos": "noun / verb",
+      "example": "You have two refills left on this prescription.", "exampleZh": "這張處方還可以續領兩次。",
+      "noteZh": "慢性病藥常有 refill 次數，用完要再找醫生開。", "emoji": null, "imageQuery": null },
+    { "en": "over-the-counter", "zh": "成藥（免處方）", "kind": "concept", "pos": "adjective",
+      "example": "You can get this over-the-counter. No prescription needed.", "exampleZh": "這個是成藥，不用處方就能買。",
+      "noteZh": "常縮寫成 OTC。", "emoji": null, "imageQuery": null },
+    { "en": "generic", "zh": "學名藥", "kind": "concept", "pos": "adjective / noun",
+      "example": "The generic is a lot cheaper than the brand name.", "exampleZh": "學名藥比原廠藥便宜很多。",
+      "noteZh": "成分和原廠藥（brand name）相同，價格便宜。", "emoji": null, "imageQuery": null },
+    { "en": "drowsy", "zh": "昏昏欲睡的", "kind": "concept", "pos": "adjective",
+      "example": "This medicine may make you drowsy.", "exampleZh": "這個藥可能會讓你想睡。",
+      "noteZh": "藥盒上常見 Non-drowsy（不會嗜睡）。", "emoji": null, "imageQuery": null },
+    { "en": "dosage", "zh": "劑量", "kind": "concept", "pos": "noun",
+      "example": "Don't go over the recommended dosage.", "exampleZh": "不要超過建議劑量。",
+      "emoji": null, "imageQuery": null },
+    { "en": "deductible", "zh": "年度自付額", "kind": "concept", "pos": "noun",
+      "example": "I haven't met my deductible yet, so I'm paying full price.", "exampleZh": "我今年的自付額還沒付滿，所以要付全額。",
+      "noteZh": "保險開始給付前，你一年內要先自己付的總額。", "emoji": null, "imageQuery": null },
+    { "en": "prior authorization", "zh": "（保險）事前核准", "kind": "concept", "pos": "noun",
+      "example": "Your insurance needs a prior authorization for this medication.", "exampleZh": "你的保險要先核准才能給付這個藥。",
+      "noteZh": "簡稱 PA。藥局會聯絡醫生送申請，可能要等幾天。", "emoji": null, "imageQuery": null },
+    { "en": "Do you have any questions for the pharmacist?", "zh": "有問題要問藥師嗎？", "kind": "concept", "pos": "phrase",
+      "example": "Do you have any questions for the pharmacist? — No, I'm all set.", "exampleZh": "有問題要問藥師嗎？——沒有，都清楚了。",
+      "noteZh": "領藥時幾乎一定會被問，回答後常要在機器上簽名。", "emoji": null, "imageQuery": null }
+  ],
+  "dialogues": [
+    {
+      "id": "pick-up",
+      "title": "Picking up a prescription",
+      "npc": { "name": "Pharmacist", "emoji": "🧑‍⚕️" },
+      "steps": [
+        {
+          "npc": "Hi, are you picking up or dropping off?",
+          "npcZh": "嗨，你是來領藥還是交處方？",
+          "choices": [
+            { "text": "Hi, I'm here to pick up a prescription, please.", "correct": true, "style": "polite",
+              "reaction": "Sure!" },
+            { "text": "Picking up.", "correct": true, "style": "casual", "reaction": "Okay!" },
+            { "text": "Dropping off... my body. I feel terrible.", "correct": false,
+              "reaction": "Uh... do you need me to call someone? 😳",
+              "funny": "藥師一臉緊張，手已經伸向電話。" }
+          ]
+        },
+        {
+          "npc": "Can I get your last name and date of birth?",
+          "npcZh": "請告訴我你的姓氏和出生日期。",
+          "choices": [
+            { "text": "Sure, it's Chen, C-H-E-N. My date of birth is March 3rd, 1995.", "correct": true, "style": "polite",
+              "reaction": "Thank you. Okay, I've got it right here." },
+            { "text": "Chen. 3/3/95.", "correct": true, "style": "casual", "reaction": "Got it." },
+            { "text": "Why? Are you going to send me a birthday card?", "correct": false,
+              "reaction": "Ha... no, it's just to verify your identity.",
+              "funny": "藥師只是要核對身分，你以為對方在搭訕。" }
+          ]
+        },
+        {
+          "npc": "Your copay comes to $15. Do you have any questions for the pharmacist?",
+          "npcZh": "你的自付額是 15 美元。有問題要問藥師嗎？",
+          "choices": [
+            { "text": "Actually, yes. Should I take this with food?", "correct": true, "style": "polite",
+              "reaction": "Good question! Yes, take it with food so it doesn't upset your stomach." },
+            { "text": "Nope, I'm all set.", "correct": true, "style": "casual",
+              "reaction": "Great, just sign here, please." },
+            { "text": "Yes. What's the pharmacist's favorite color?", "correct": false,
+              "reaction": "...I'll pass that along. 😐",
+              "funny": "這題是問用藥問題，不是在辦見面會。" }
+          ]
+        },
+        {
+          "npc": "One more thing: it may make you drowsy, so be careful driving.",
+          "npcZh": "還有，這個藥可能會讓你想睡，開車要小心。",
+          "choices": [
+            { "text": "Good to know. Thank you for letting me know!", "correct": true, "style": "polite",
+              "reaction": "You're welcome. Feel better!" },
+            { "text": "Got it, thanks!", "correct": true, "style": "casual", "reaction": "Take care!" },
+            { "text": "Perfect, I'll take it right before my road trip.", "correct": false,
+              "reaction": "Uh... please don't. 😳",
+              "funny": "藥師剛說會想睡、開車要小心，你卻打算吃完就上高速公路。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "otc-cold",
+      "title": "Something for a cold",
+      "npc": { "name": "Pharmacist", "emoji": "🧑‍⚕️" },
+      "steps": [
+        {
+          "npc": "Hi, what can I help you with?",
+          "npcZh": "嗨，有什麼需要幫忙的嗎？",
+          "choices": [
+            { "text": "Hi, I have a sore throat and a runny nose. What would you recommend?", "correct": true, "style": "polite",
+              "reaction": "Okay, let's figure it out." },
+            { "text": "I've got a bad cold. Anything good for that?", "correct": true, "style": "casual",
+              "reaction": "Sure, let's see." },
+            { "text": "I need the strongest drug you have.", "correct": false,
+              "reaction": "Whoa, let's start with what's going on first.",
+              "funny": "你一開口就要「最強的藥」，藥師瞬間進入警戒模式。" }
+          ]
+        },
+        {
+          "npc": "Do you have a fever? And are you taking any other medications?",
+          "npcZh": "有發燒嗎？目前有在吃其他藥嗎？",
+          "choices": [
+            { "text": "No fever, and I'm not taking anything else right now.", "correct": true, "style": "polite",
+              "reaction": "Okay. These cough drops and this nasal spray should help." },
+            { "text": "Nope and nope.", "correct": true, "style": "casual",
+              "reaction": "Easy. Try these cough drops and this nasal spray." },
+            { "text": "No fever. I'm only 39 degrees.", "correct": false,
+              "reaction": "39 degrees?! Oh, you mean Celsius. That's 102°F. That IS a fever!",
+              "funny": "美國用華氏。藥師先以為你快結冰，算完才發現你在發高燒。" }
+          ]
+        },
+        {
+          "npc": "This one's a generic. Same active ingredient as the brand name, just cheaper.",
+          "npcZh": "這款是學名藥，跟原廠藥成分一樣，只是比較便宜。",
+          "choices": [
+            { "text": "Great, I'll go with the generic, then. Thank you!", "correct": true, "style": "polite",
+              "reaction": "Smart choice. You can pay up front." },
+            { "text": "Cheaper works for me!", "correct": true, "style": "casual", "reaction": "Ha, same." },
+            { "text": "No thanks. I only take famous medicine.", "correct": false,
+              "reaction": "Uh... okay. The brand name is twelve dollars more.",
+              "funny": "你為了名氣多花 12 美元，買了成分一模一樣的藥。" }
+          ]
+        }
+      ]
+    }
+  ]
 }

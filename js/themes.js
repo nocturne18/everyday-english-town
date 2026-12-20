@@ -1,0 +1,100 @@
+// 主題相關：載入內建主題、匯入主題包、列出所有主題
+//
+// 「主題包」格式見 CLAUDE.md 的「資料格式」。內建主題、之後 Gemini 產生的主題、
+// 手動貼上的 JSON，全部都走 importThemePack() 存進 IndexedDB。
+
+import * as db from './db.js';
+
+// 內建主題清單。
+// ⚠️ 修改 data/builtin/ 裡某個主題的內容後，要把這裡對應的 version +1，
+//    已經裝過 App 的手機才會重新匯入（答題紀錄會保留）。
+const BUILTIN_THEMES = [
+  { id: 'supermarket', version: 1 },
+  { id: 'pharmacy', version: 1 },
+  { id: 'coffee-shop', version: 1 },
+  { id: 'apartment', version: 1 },
+];
+
+// 啟動時呼叫：資料庫裡沒有、或版本比較舊的內建主題，才去讀 JSON 匯入
+export async function ensureBuiltinThemes() {
+  for (const [order, builtin] of BUILTIN_THEMES.entries()) {
+    const existing = await db.getOne('themes', builtin.id);
+    if (existing && existing.version >= builtin.version) continue; // 已是最新，跳過
+
+    const response = await fetch(`data/builtin/${builtin.id}.json`);
+    if (!response.ok) throw new Error(`讀不到 ${builtin.id}.json（${response.status}）`);
+    const pack = await response.json();
+    await importThemePack(pack, { builtIn: true, order, version: builtin.version });
+  }
+}
+
+// 把一個主題包存進資料庫。
+// 如果主題已經存在（例如內建主題改版），會保留原本的答題紀錄和圖片。
+export async function importThemePack(pack, { builtIn = false, order = Date.now(), version = 1 } = {}) {
+  const themeId = pack.theme.id;
+  const oldTheme = await db.getOne('themes', themeId);
+  const oldWords = await db.getAllByTheme('words', themeId);
+  const oldWordsById = new Map(oldWords.map((w) => [w.id, w]));
+
+  // 主題
+  const theme = {
+    ...pack.theme,
+    builtIn,
+    version,
+    order: oldTheme?.order ?? order, // 地圖上的排列順序，改版時不變
+  };
+
+  // 單字：補上 App 內部用的欄位
+  const words = pack.words.map((w, index) => {
+    const id = makeWordId(themeId, w.en);
+    const old = oldWordsById.get(id);
+    // 自己上傳或圖庫的圖要保留；否則依有沒有 emoji 決定顯示方式
+    const keepImage = old && (old.imageSource === 'upload' || old.imageSource === 'pixabay');
+    return {
+      emoji: null,
+      imageQuery: null,
+      noteZh: null,
+      ...w,
+      id,
+      themeId,
+      order: index, // 列表顯示順序 = 主題包裡的順序
+      imageId: keepImage ? old.imageId : null,
+      imageRef: keepImage ? old.imageRef : null,
+      imageSource: keepImage ? old.imageSource : (w.emoji ? 'emoji' : 'text'),
+      stats: old?.stats ?? { correct: 0, wrong: 0, lastSeen: null },
+    };
+  });
+
+  // 對話：id 加上主題前綴，避免不同主題撞名
+  const dialogues = pack.dialogues.map((d, index) => ({
+    ...d,
+    id: `${themeId}:${d.id}`,
+    themeId,
+    order: index,
+  }));
+
+  await db.putOne('themes', theme);
+  await db.putMany('words', words);
+  await db.putMany('dialogues', dialogues);
+  return theme;
+}
+
+// 依主題和英文產生固定的單字 id，例如 ('pharmacy', 'Over-the-counter') → 'pharmacy:over-the-counter'
+export function makeWordId(themeId, en) {
+  const slug = en.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  return `${themeId}:${slug}`;
+}
+
+// 所有主題，依地圖順序排列
+export async function listThemes() {
+  const themes = await db.getAll('themes');
+  return themes.sort((a, b) => a.order - b.order);
+}
+
+// 某個主題的單字和對話，依主題包裡的順序排列
+export async function getThemeContent(themeId) {
+  const byOrder = (a, b) => a.order - b.order;
+  const words = (await db.getAllByTheme('words', themeId)).sort(byOrder);
+  const dialogues = (await db.getAllByTheme('dialogues', themeId)).sort(byOrder);
+  return { words, dialogues };
+}

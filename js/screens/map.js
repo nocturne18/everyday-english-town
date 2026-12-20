@@ -1,10 +1,12 @@
 // 城鎮地圖：每個主題是一棟建築
 // 建築會依熟練度（0～1）從灰暗變成彩色發光。
-// 階段 0 還沒有答題紀錄，所以全部是 0（偏灰）；階段 2 起會依實際熟練度計算。
+// 目前還沒有答題紀錄，所以全部是 0（偏灰）；階段 2 起會依實際熟練度計算。
 
 import { escapeHtml } from '../utils.js';
+import { listThemes } from '../themes.js';
 
-export function renderMap(container, themes) {
+export async function renderMap(container) {
+  const themes = await listThemes(); // 從 IndexedDB 讀出所有主題
   container.innerHTML = `
     <section class="town">
       <p class="town-hint">點一棟建築開始練習 👇</p>

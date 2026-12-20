@@ -7,6 +7,179 @@
     "icon": "🛒",
     "color": "#43A047"
   },
-  "words": [],
-  "dialogues": []
+  "words": [
+    { "en": "aisle", "zh": "貨架走道", "kind": "thing", "pos": "noun",
+      "example": "The canned goods are in aisle 6.", "exampleZh": "罐頭在第 6 走道。",
+      "noteZh": "發音像 I'll，s 不發音。", "emoji": null, "imageQuery": "supermarket aisle" },
+    { "en": "checkout line", "zh": "結帳隊伍", "kind": "thing", "pos": "noun",
+      "example": "The checkout line is super long today.", "exampleZh": "今天結帳的隊伍超長。",
+      "emoji": null, "imageQuery": "checkout line supermarket" },
+    { "en": "self-checkout", "zh": "自助結帳", "kind": "thing", "pos": "noun",
+      "example": "I'll just use the self-checkout.", "exampleZh": "我用自助結帳就好。",
+      "emoji": null, "imageQuery": "self checkout machine" },
+    { "en": "divider bar", "zh": "結帳分隔棒", "kind": "thing", "pos": "noun",
+      "example": "Could you pass me the divider bar?", "exampleZh": "可以把分隔棒遞給我嗎？",
+      "noteZh": "放在輸送帶上，把你和下一位客人的東西隔開。", "emoji": null, "imageQuery": "checkout divider bar" },
+    { "en": "produce", "zh": "生鮮蔬果", "kind": "thing", "pos": "noun",
+      "example": "The produce section is right by the entrance.", "exampleZh": "蔬果區就在入口旁邊。",
+      "noteZh": "當名詞時重音在前：PRO-duce。", "emoji": "🥬", "imageQuery": "produce section vegetables" },
+    { "en": "deli counter", "zh": "熟食櫃台", "kind": "thing", "pos": "noun",
+      "example": "Can I get half a pound of turkey from the deli counter?", "exampleZh": "可以在熟食櫃台幫我切半磅火雞肉嗎？",
+      "noteZh": "可以請店員現切火腿、起司，按磅計價。", "emoji": null, "imageQuery": "deli counter" },
+    { "en": "rotisserie chicken", "zh": "烤全雞", "kind": "thing", "pos": "noun",
+      "example": "I grabbed a rotisserie chicken for dinner.", "exampleZh": "我買了一隻烤雞當晚餐。",
+      "emoji": null, "imageQuery": "rotisserie chicken" },
+    { "en": "bagger", "zh": "裝袋員", "kind": "thing", "pos": "noun",
+      "example": "The bagger put the eggs on top.", "exampleZh": "裝袋員把蛋放在最上面。",
+      "emoji": null, "imageQuery": "grocery bagger" },
+    { "en": "reusable bag", "zh": "環保購物袋", "kind": "thing", "pos": "noun",
+      "example": "I always forget my reusable bags in the car.", "exampleZh": "我老是把環保袋忘在車上。",
+      "emoji": "🛍️", "imageQuery": "reusable shopping bag" },
+    { "en": "rewards card", "zh": "會員卡", "kind": "thing", "pos": "noun",
+      "example": "Do you have a rewards card with us?", "exampleZh": "你有我們的會員卡嗎？",
+      "noteZh": "沒帶卡通常報手機號碼也可以。", "emoji": null, "imageQuery": "loyalty card" },
+    { "en": "coupon", "zh": "折價券", "kind": "thing", "pos": "noun",
+      "example": "I have a coupon for this.", "exampleZh": "這個我有折價券。",
+      "emoji": null, "imageQuery": "grocery coupon" },
+    { "en": "cart return", "zh": "推車歸還區", "kind": "thing", "pos": "noun",
+      "example": "Please leave your cart in the cart return.", "exampleZh": "請把推車放回推車歸還區。",
+      "emoji": "🛒", "imageQuery": "shopping cart return parking lot" },
+    { "en": "bag the groceries", "zh": "把東西裝袋", "kind": "action", "pos": "verb phrase",
+      "example": "Do you need help bagging your groceries?", "exampleZh": "需要幫你裝袋嗎？",
+      "emoji": null, "imageQuery": "bagging groceries" },
+    { "en": "insert your card", "zh": "插卡（付款）", "kind": "action", "pos": "verb phrase",
+      "example": "Go ahead and insert your card.", "exampleZh": "請插卡。",
+      "noteZh": "其他說法：swipe（刷卡）、tap（感應）。", "emoji": "💳", "imageQuery": "insert card payment terminal" },
+    { "en": "ring up", "zh": "（收銀員）結帳刷條碼", "kind": "action", "pos": "phrasal verb",
+      "example": "Can you ring this up separately?", "exampleZh": "這個可以分開結帳嗎？",
+      "emoji": null, "imageQuery": "cashier scanning groceries" },
+    { "en": "do a price check", "zh": "查價格", "kind": "action", "pos": "verb phrase",
+      "example": "This didn't scan. Can you do a price check?", "exampleZh": "這個掃不出來，可以查一下價格嗎？",
+      "emoji": null, "imageQuery": "price scanner store" },
+    { "en": "BOGO", "zh": "買一送一", "kind": "concept", "pos": "noun",
+      "example": "Cereal is BOGO this week.", "exampleZh": "這週麥片買一送一。",
+      "noteZh": "Buy One, Get One 的縮寫，念 BOH-go。也有 BOGO 50% off（第二件半價）。", "emoji": null, "imageQuery": null },
+    { "en": "unit price", "zh": "單價", "kind": "concept", "pos": "noun",
+      "example": "Check the unit price to see which one's cheaper.", "exampleZh": "看單價就知道哪個比較便宜。",
+      "noteZh": "貨架標籤上 per oz / per lb 的價格，比較大小包裝時用。", "emoji": null, "imageQuery": null },
+    { "en": "expiration date", "zh": "有效期限", "kind": "concept", "pos": "noun",
+      "example": "Always check the expiration date on milk.", "exampleZh": "買牛奶一定要看有效期限。",
+      "noteZh": "包裝上常寫 Best by / Use by。", "emoji": null, "imageQuery": null },
+    { "en": "organic", "zh": "有機的", "kind": "concept", "pos": "adjective",
+      "example": "The organic strawberries are twice the price.", "exampleZh": "有機草莓貴了一倍。",
+      "emoji": null, "imageQuery": null },
+    { "en": "out of stock", "zh": "缺貨", "kind": "concept", "pos": "phrase",
+      "example": "Sorry, that item is out of stock.", "exampleZh": "抱歉，那個商品缺貨了。",
+      "emoji": null, "imageQuery": null },
+    { "en": "rain check", "zh": "缺貨補購券", "kind": "concept", "pos": "noun",
+      "example": "Can I get a rain check for the sale price?", "exampleZh": "可以給我一張補購券，之後用特價買嗎？",
+      "noteZh": "特價品缺貨時，店家給你之後照特價購買的憑證。也引申為「改天再約」：Can I take a rain check?", "emoji": null, "imageQuery": null },
+    { "en": "cash back", "zh": "刷卡順便領現金", "kind": "concept", "pos": "noun",
+      "example": "Would you like any cash back today?", "exampleZh": "今天要順便領現金嗎？",
+      "noteZh": "用金融卡（debit card）結帳時，可以請收銀員多扣一筆，直接給你現金。", "emoji": null, "imageQuery": null },
+    { "en": "Paper or plastic?", "zh": "要紙袋還是塑膠袋？", "kind": "concept", "pos": "phrase",
+      "example": "Paper or plastic? — Paper, please.", "exampleZh": "要紙袋還是塑膠袋？——紙袋，謝謝。",
+      "emoji": null, "imageQuery": null }
+  ],
+  "dialogues": [
+    {
+      "id": "checkout",
+      "title": "At the checkout",
+      "npc": { "name": "Cashier", "emoji": "🧑‍💼" },
+      "steps": [
+        {
+          "npc": "Hi there! Did you find everything okay?",
+          "npcZh": "嗨！東西都有找到嗎？",
+          "choices": [
+            { "text": "Yes, I did, thanks!", "correct": true, "style": "polite", "reaction": "Great!" },
+            { "text": "Yep, all good.", "correct": true, "style": "casual", "reaction": "Awesome." },
+            { "text": "Yes, I finally found myself.", "correct": false,
+              "reaction": "...Oh. That's deep. Congrats?",
+              "funny": "店員只是問你商品找到了沒，你卻分享了人生頓悟。" }
+          ]
+        },
+        {
+          "npc": "Do you have a rewards card with us?",
+          "npcZh": "你有我們的會員卡嗎？",
+          "choices": [
+            { "text": "No, I don't. Is it free to sign up?", "correct": true, "style": "polite",
+              "reaction": "Yep, it's free! I can just look you up by phone number." },
+            { "text": "Nope, I'm good.", "correct": true, "style": "casual", "reaction": "No problem." },
+            { "text": "No, but I have a library card and a driver's license.", "correct": false,
+              "reaction": "Uh... those won't get you a discount.",
+              "funny": "你把皮夾裡所有的卡都攤在櫃台上，後面的客人開始嘆氣。" }
+          ]
+        },
+        {
+          "npc": "Paper or plastic?",
+          "npcZh": "要紙袋還是塑膠袋？",
+          "choices": [
+            { "text": "Paper, please.", "correct": true, "style": "polite", "reaction": "You got it." },
+            { "text": "I brought my own bags, actually.", "correct": true, "style": "casual", "reaction": "Oh nice, even better!" },
+            { "text": "Yes.", "correct": false,
+              "reaction": "...Yes which one? 😅",
+              "funny": "這是二選一的問題，你回答了「是」。店員拿著兩種袋子僵在那裡。" }
+          ]
+        },
+        {
+          "npc": "Your total is $42.17. Go ahead and insert your card whenever you're ready.",
+          "npcZh": "總共 42.17 美元。準備好就可以插卡了。",
+          "choices": [
+            { "text": "Sure. Could I get twenty dollars cash back, please?", "correct": true, "style": "polite",
+              "reaction": "Of course! Here's your cash and your receipt." },
+            { "text": "Cool, here you go.", "correct": true, "style": "casual",
+              "reaction": "Thanks! Here's your receipt. Have a good one!" },
+            { "text": "Can I pay in twelve monthly installments?", "correct": false,
+              "reaction": "Uh... this is a grocery store, not a car dealership.",
+              "funny": "你想把 42 塊的菜錢分 12 期付款。" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "out-of-stock",
+      "title": "Looking for a sale item",
+      "npc": { "name": "Store clerk", "emoji": "🧑‍🌾" },
+      "steps": [
+        {
+          "npc": "Hi! Can I help you find anything?",
+          "npcZh": "嗨！需要幫你找什麼嗎？",
+          "choices": [
+            { "text": "Yes, could you tell me which aisle the canned tomatoes are in?", "correct": true, "style": "polite",
+              "reaction": "Sure, they're in aisle 6, next to the pasta." },
+            { "text": "Yeah, where's the canned stuff?", "correct": true, "style": "casual",
+              "reaction": "Aisle 6, by the pasta!" },
+            { "text": "Where is the tomato's house?", "correct": false,
+              "reaction": "The... tomato's house? Do you mean the produce section?",
+              "funny": "直譯出來的英文，讓店員腦中出現一棟番茄造型的小屋。" }
+          ]
+        },
+        {
+          "npc": "Hmm, looks like the one on sale is out of stock.",
+          "npcZh": "嗯，特價的那款好像缺貨了。",
+          "choices": [
+            { "text": "Oh no. Could I get a rain check for it?", "correct": true, "style": "polite",
+              "reaction": "Sure, customer service can write one up for you." },
+            { "text": "Ah, bummer. Is any other brand on sale?", "correct": true, "style": "casual",
+              "reaction": "Actually, yeah, the store brand is!" },
+            { "text": "Then please go to another store and buy some for me.", "correct": false,
+              "reaction": "Ha... we restock on Thursday, I'm afraid.",
+              "funny": "你叫店員去別家超市幫你買，店員的笑容逐漸僵硬。" }
+          ]
+        },
+        {
+          "npc": "The store brand is buy one, get one free this week.",
+          "npcZh": "自有品牌這週買一送一。",
+          "choices": [
+            { "text": "Oh, great. I'll grab two, then. Thanks for your help!", "correct": true, "style": "polite",
+              "reaction": "Anytime! Have a great day." },
+            { "text": "Sweet, BOGO! Thanks!", "correct": true, "style": "casual", "reaction": "You bet!" },
+            { "text": "So can I take one for free without buying anything?", "correct": false,
+              "reaction": "Ha, nice try. That's not how BOGO works.",
+              "funny": "你試圖破解買一送一的規則，店員給你一個「你很努力」的眼神。" }
+          ]
+        }
+      ]
+    }
+  ]
 }
