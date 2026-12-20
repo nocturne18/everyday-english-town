@@ -1,10 +1,12 @@
-// 主題頁：主題名稱、遊戲按鈕（之後階段加入）、唯讀單字列表
-// 點 🔊 可以聽單字或例句的發音。
+// 主題頁：主題名稱、熟練度、遊戲按鈕、唯讀單字列表
+// 點 🔊 可以聽單字或例句的發音。單字旁顯示答對／答錯次數，熟練 ⭐、衰退 💤。
 
 import { escapeHtml } from '../utils.js';
 import * as db from '../db.js';
 import { getThemeContent } from '../themes.js';
 import { speak } from '../speech.js';
+import { getSettings } from '../app-settings.js';
+import { isMastered, isDecayed, themeMastery } from '../review.js';
 
 // 單字類型的中文標籤
 const KIND_LABELS = { thing: '物品', action: '動作', concept: '概念' };
@@ -16,6 +18,9 @@ export async function renderTheme(container, themeId) {
     return;
   }
   const { words, dialogues } = await getThemeContent(themeId);
+  const { decayDays } = await getSettings();
+  const mastery = Math.round(themeMastery(words, decayDays) * 100);
+  const masteredCount = words.filter((w) => isMastered(w, decayDays)).length;
 
   container.innerHTML = `
     <section class="theme-page" style="--theme-color:${escapeHtml(theme.color)}">
@@ -26,16 +31,17 @@ export async function renderTheme(container, themeId) {
         <h1>${escapeHtml(theme.name)}</h1>
         <p>${escapeHtml(theme.nameZh)}</p>
         <p class="theme-hero-count">${words.length} 個單字 · ${dialogues.length} 段對話</p>
+        <p class="theme-hero-count">熟練度 ${mastery}%（${masteredCount} 個字已熟練）</p>
       </div>
 
       <div class="game-buttons">
-        <button class="big-btn" disabled>🔍 場景尋寶 <small>階段 2 加入</small></button>
+        <a class="big-btn" href="#/hunt/${encodeURIComponent(theme.id)}">🔍 場景尋寶 <small>聽英文，找出東西</small></a>
         <button class="big-btn" disabled>💬 對話冒險 <small>階段 3 加入</small></button>
       </div>
 
       <h2 class="section-title">📖 單字</h2>
       <ul class="word-list">
-        ${words.map(wordRowHtml).join('')}
+        ${words.map((w) => wordRowHtml(w, decayDays)).join('')}
       </ul>
     </section>`;
 
@@ -54,8 +60,18 @@ function visualHtml(word) {
   return `<span class="${sizeClass}">${escapeHtml(word.zh)}</span>`;
 }
 
+// 單字的狀態標記：熟練 ⭐、衰退 💤，加上答對／答錯次數
+function statusHtml(word, decayDays) {
+  const { correct, wrong } = word.stats;
+  if (correct === 0 && wrong === 0) return '';
+  let mark = '';
+  if (isMastered(word, decayDays)) mark = '⭐ ';
+  else if (isDecayed(word, decayDays)) mark = '💤 ';
+  return `<span class="word-stats">${mark}✓${correct} ✗${wrong}</span>`;
+}
+
 // 一列單字
-function wordRowHtml(word) {
+function wordRowHtml(word, decayDays) {
   return `
     <li class="word-row">
       <div class="word-visual">${visualHtml(word)}</div>
@@ -63,6 +79,7 @@ function wordRowHtml(word) {
         <div class="word-head">
           <span class="word-en">${escapeHtml(word.en)}</span>
           <span class="kind-badge kind-${escapeHtml(word.kind)}">${KIND_LABELS[word.kind] ?? ''}</span>
+          ${statusHtml(word, decayDays)}
         </div>
         <div class="word-zh">${escapeHtml(word.zh)}</div>
         ${word.noteZh ? `<div class="word-note">💡 ${escapeHtml(word.noteZh)}</div>` : ''}

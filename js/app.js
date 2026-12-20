@@ -3,6 +3,7 @@
 // 畫面對應的網址：
 //   #/               → 城鎮地圖
 //   #/theme/pharmacy → 某個主題頁
+//   #/hunt/pharmacy  → 場景尋寶
 //   #/settings       → 設定頁
 // 用 # 切換畫面的好處：手機的「返回」鍵可以自然回到上一個畫面。
 
@@ -10,6 +11,7 @@ import { ensureBuiltinThemes } from './themes.js';
 import { renderMap } from './screens/map.js';
 import { renderTheme } from './screens/theme.js';
 import { renderSettings } from './screens/settings.js';
+import { renderSceneHunt } from './screens/scene-hunt.js';
 
 const app = document.getElementById('app');
 
@@ -22,6 +24,8 @@ async function route() {
   try {
     if (parts[0] === 'theme' && parts[1]) {
       await renderTheme(app, decodeURIComponent(parts[1]));
+    } else if (parts[0] === 'hunt' && parts[1]) {
+      await renderSceneHunt(app, decodeURIComponent(parts[1]));
     } else if (parts[0] === 'settings') {
       renderSettings(app);
     } else {

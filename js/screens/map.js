@@ -1,12 +1,22 @@
 // 城鎮地圖：每個主題是一棟建築
-// 建築會依熟練度（0～1）從灰暗變成彩色發光。
-// 目前還沒有答題紀錄，所以全部是 0（偏灰）；階段 2 起會依實際熟練度計算。
+// 建築會依熟練度（0～1）從灰暗變成彩色發光；久沒複習、熟練字衰退後會再變暗。
 
 import { escapeHtml } from '../utils.js';
+import * as db from '../db.js';
 import { listThemes } from '../themes.js';
+import { getSettings } from '../app-settings.js';
+import { themeMastery } from '../review.js';
 
 export async function renderMap(container) {
   const themes = await listThemes(); // 從 IndexedDB 讀出所有主題
+  const { decayDays } = await getSettings();
+
+  // 算出每個主題的熟練度（每次打開地圖都依今天日期重新計算）
+  for (const theme of themes) {
+    const words = await db.getAllByTheme('words', theme.id);
+    theme.mastery = themeMastery(words, decayDays);
+  }
+
   container.innerHTML = `
     <section class="town">
       <p class="town-hint">點一棟建築開始練習 👇</p>
@@ -37,6 +47,7 @@ function buildingHtml(theme) {
         <span class="mastery-bar" title="熟練度 ${percent}%">
           <span class="mastery-fill" style="width:${percent}%"></span>
         </span>
+        <span class="mastery-text">${percent}%</span>
       </a>
     </div>`;
 }

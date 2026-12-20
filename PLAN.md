@@ -1,6 +1,6 @@
 # Everyday English Town — 開發計畫
 
-> 狀態：計畫第 2 版（2026-12-20）。階段 0、1 完成（2026-12-21）；第 9 節的 Service Worker 更新策略提前完成（因為手機卡在舊快取）。下一步：階段 2。
+> 狀態：計畫第 2 版（2026-12-20）。階段 0、1、2 完成（2026-12-21）；第 9 節的 Service Worker 更新策略提前完成（因為手機卡在舊快取）。下一步：階段 3。
 
 ---
 
@@ -54,6 +54,7 @@ everyday-english-town/
 │  ├─ db.js                # IndexedDB 存取
 │  ├─ themes.js            # 載入內建主題、匯入主題包、列出主題
 │  ├─ review.js            # 加權抽題、熟練度與衰退計算
+│  ├─ app-settings.js      # 設定預設值（題數 8、時限 10 秒、衰退 14 天）與讀寫
 │  ├─ speech.js            # 發音
 │  ├─ backup.js            # 匯出／匯入、主題包驗證
 │  ├─ content-rules.js     # 主題內容規格（給 Gemini prompt 和「複製 prompt」共用）
@@ -233,13 +234,14 @@ everyday-english-town/
   "imageId": "img_77b1",
   "imageSource": "pixabay",
   "imageRef": "pixabay:12345",
-  "stats": { "correct": 3, "wrong": 1, "lastSeen": "2026-12-20" }
+  "stats": { "correct": 3, "wrong": 1, "lastSeen": "2026-12-20", "lastCorrect": true }
 }
 ```
 
 - `imageSource`：`"upload"` / `"pixabay"` / `"emoji"` / `"text"`。
 - 圖片 Blob 另存在 `images` 表，以 `imageId` 對應。
 - `lastSeen`：單字最後一次在遊戲中出題的日期（不論答對答錯都更新）。
+- `lastCorrect`：上一次出題是否答對（還沒出過題時沒有這個欄位）。
 
 ### 5.3 IndexedDB 資料表
 
@@ -258,7 +260,10 @@ everyday-english-town/
 ## 6. 複習與熟練度
 
 ### 6.1 抽題
-- **抽題權重** = `(wrong + 1) / (correct + 1)`，依權重隨機抽題。答錯越多越常出現。
+- **抽題權重** = `(1 + 3 × wrong) / (1 + correct)`，依權重隨機抽題。答錯越多越常出現。
+- **上次答錯的字權重 ×3**（`stats.lastCorrect === false`）：讓「答錯的字下一輪明顯變多」。實測 68 字抽 8 題時，上一輪答錯的字下一輪出現機率約 75%，沒練過的字約 10%。
+  （原本計畫的 `(wrong + 1) / (correct + 1)` 只會讓答錯的字變成 2 倍機率，約 20%，效果不明顯，所以加強。）
+- **場景尋寶另外依類型調整**：物品 ×1、動作 ×0.6、概念 ×0.4。
 - **已衰退的字權重 ×2**（見 6.3），讓它們優先回來。
 
 ### 6.2 熟練
