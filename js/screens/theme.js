@@ -4,7 +4,9 @@
 
 import { escapeHtml } from '../utils.js';
 import * as db from '../db.js';
-import { getThemeContent } from '../themes.js';
+import { getThemeContent, addWordsToTheme, deleteTheme } from '../themes.js';
+import { findImagesForTheme, imageProvider } from '../image-finder.js';
+import * as ai from '../providers/ai-gemini.js';
 import { speak } from '../speech.js';
 import { getSettings } from '../app-settings.js';
 import { isMastered, isDecayed, themeMastery } from '../review.js';
@@ -20,7 +22,7 @@ export async function renderTheme(container, themeId) {
     return;
   }
   const { words, dialogues } = await getThemeContent(themeId);
-  const { decayDays } = await getSettings();
+  const { decayDays, pixabayApiKey, geminiApiKey } = await getSettings();
   const imageUrls = await getImageUrls(words); // 有照片的單字 → 照片網址
   const mastery = Math.round(themeMastery(words, decayDays) * 100);
   const masteredCount = words.filter((w) => isMastered(w, decayDays)).length;
@@ -43,6 +45,12 @@ export async function renderTheme(container, themeId) {
         <a class="big-btn" href="#/dialogue/${themeHref}">💬 對話冒險 <small>選回覆，看對方反應</small></a>
       </div>
 
+      <div class="tool-buttons">
+        <button class="tool-btn" id="find-images">🔍 幫這個主題找圖</button>
+        <button class="tool-btn" id="more-words">✨ 補充更多單字</button>
+      </div>
+      <p class="tool-status" hidden></p>
+
       <div class="section-head">
         <h2 class="section-title">📖 單字</h2>
         <a class="add-word-btn" href="#/edit/${themeHref}/new">＋ 新增單字</a>
@@ -50,12 +58,83 @@ export async function renderTheme(container, themeId) {
       <ul class="word-list">
         ${words.map((w) => wordRowHtml(w, decayDays, imageUrls.get(w.id), themeHref)).join('')}
       </ul>
+      ${words.some((w) => w.imageSource === 'pixabay')
+        ? `<p class="hint credit">部分圖片來自 <a href="${imageProvider.SOURCE_URL}" target="_blank" rel="noopener">${imageProvider.SOURCE_NAME}</a></p>` : ''}
+      ${theme.builtIn ? '' : '<button class="big-btn danger" id="delete-theme">🗑️ 刪除這個地點</button>'}
     </section>`;
+
+  setupTools(container, theme, { pixabayApiKey, geminiApiKey });
 
   // 所有 🔊 按鈕：念出 data-speak 裡的英文
   container.querySelectorAll('[data-speak]').forEach((button) => {
     button.addEventListener('click', () => speak(button.dataset.speak));
   });
+}
+
+// ===== 工具按鈕：找圖、補充單字、刪除主題 =====
+function setupTools(container, theme, { pixabayApiKey, geminiApiKey }) {
+  const buttons = container.querySelectorAll('.tool-btn');
+  const showStatus = (html, isError = false) => {
+    // 每次重新找：重新整理畫面（reload）後，狀態列是新的元素
+    const status = container.querySelector('.tool-status');
+    status.innerHTML = html;
+    status.className = `tool-status ${isError ? 'error' : ''}`;
+    status.hidden = false;
+  };
+  const needKey = (name) => showStatus(`要先在 <a href="#/settings">⚙️ 設定</a> 填 ${name} API key。`, true);
+  const setBusy = (busy) => buttons.forEach((b) => { b.disabled = busy; });
+  const reload = () => renderTheme(container, theme.id);
+
+  container.querySelector('#find-images').addEventListener('click', async () => {
+    if (!pixabayApiKey) return needKey('Pixabay');
+    setBusy(true);
+    try {
+      const result = await findImagesForTheme(theme.id, (done, total) => {
+        showStatus(`🔍 找圖中… ${done} / ${total}（抽象概念的字會維持中文字卡）`);
+      });
+      setBusy(false);
+      if (result.total === 0) return showStatus('物品和動作的字都已經有圖了 👍');
+      await reload();
+      showStatus(`✓ 找到 ${result.found} 張圖${result.notFound ? `，${result.notFound} 個字找不到（可以點 ✏️ 換關鍵字搜尋或自己拍）` : ''}。`);
+    } catch (error) {
+      setBusy(false);
+      showStatus(error.message, true);
+    }
+  });
+
+  container.querySelector('#more-words').addEventListener('click', async () => {
+    if (!geminiApiKey) return needKey('Gemini');
+    setBusy(true);
+    showStatus('✨ Gemini 想新單字中…（約 20–40 秒）');
+    try {
+      const { words } = await getThemeContent(theme.id);
+      const result = await ai.generateMoreWords(theme, words);
+      const added = await addWordsToTheme(theme.id, result.words);
+      let imageNote = '';
+      if (added.length && pixabayApiKey) {
+        showStatus(`已加入 ${added.length} 個字，幫它們找圖中…`);
+        const found = await findImagesForTheme(theme.id).catch(() => null);
+        if (found) imageNote = `，找到 ${found.found} 張圖`;
+      }
+      setBusy(false);
+      await reload();
+      showStatus(added.length
+        ? `✓ 加入 ${added.length} 個新單字${imageNote}，在列表最下面。`
+        : 'Gemini 給的字都已經有了，再按一次試試。');
+    } catch (error) {
+      setBusy(false);
+      showStatus(error.message, true);
+    }
+  });
+
+  const deleteButton = container.querySelector('#delete-theme');
+  if (deleteButton) {
+    deleteButton.addEventListener('click', async () => {
+      if (!confirm(`確定要刪除「${theme.nameZh}」嗎？裡面所有單字、對話、照片和紀錄都會刪除，不能復原。`)) return;
+      await deleteTheme(theme.id);
+      location.hash = '#/';
+    });
+  }
 }
 
 // 單字的圖：照片 > emoji > 主題色的中文字卡

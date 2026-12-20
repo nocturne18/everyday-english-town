@@ -1,10 +1,12 @@
-// 設定頁：遊戲參數、備份（匯出／匯入）、版本與強制更新
-// 階段 6 會加入 API key。
+// 設定頁：遊戲參數、外部服務（API key）、備份（匯出／匯入）、版本與強制更新
 
 import { APP_VERSION } from '../version.js';
 import { getSettings, saveSetting, SETTING_RANGES, DEFAULT_SETTINGS } from '../app-settings.js';
 import { exportBackup, downloadText, readBackupFile, restoreBackup } from '../backup.js';
 import { todayString } from '../review.js';
+import { escapeHtml } from '../utils.js';
+import * as gemini from '../providers/ai-gemini.js';
+import * as pixabay from '../providers/image-pixabay.js';
 
 export async function renderSettings(container) {
   const settings = await getSettings();
@@ -30,6 +32,36 @@ export async function renderSettings(container) {
       </div>
 
       <div class="card">
+        <h2>🔑 外部服務（選填）</h2>
+        <p class="hint">key 只存在這台裝置，不會出現在程式碼，也不會匯出到備份檔。不填也能玩內建主題。</p>
+
+        <label class="field">Pixabay API key（找實物照片）
+          <span class="field-row">
+            <input type="password" name="pixabayApiKey" value="${escapeHtml(settings.pixabayApiKey)}" autocomplete="off" spellcheck="false">
+            <button type="button" class="mini-btn" data-toggle="pixabayApiKey" aria-label="顯示">👁️</button>
+          </span>
+        </label>
+        <small class="hint">免費註冊 pixabay.com → 登入後打開 pixabay.com/api/docs/，頁面中間「key」後面那串就是。</small>
+        <button class="big-btn secondary" id="test-pixabay">測試 Pixabay</button>
+        <p class="test-result" id="pixabay-result" hidden></p>
+
+        <label class="field">Gemini API key（AI 產生新地點）
+          <span class="field-row">
+            <input type="password" name="geminiApiKey" value="${escapeHtml(settings.geminiApiKey)}" autocomplete="off" spellcheck="false">
+            <button type="button" class="mini-btn" data-toggle="geminiApiKey" aria-label="顯示">👁️</button>
+          </span>
+        </label>
+        <small class="hint">免費申請：aistudio.google.com → Get API key → Create API key。</small>
+        <label class="field">Gemini model 名稱
+          <input name="geminiModel" value="${escapeHtml(settings.geminiModel)}" list="model-list" autocomplete="off" autocapitalize="off" spellcheck="false">
+          <datalist id="model-list"></datalist>
+        </label>
+        <small class="hint">免費 model 常常改名。按「測試 Gemini」會列出你的 key 能用的 model，點輸入框就能選。</small>
+        <button class="big-btn secondary" id="test-gemini">測試 Gemini</button>
+        <p class="test-result" id="gemini-result" hidden></p>
+      </div>
+
+      <div class="card">
         <h2>💾 備份</h2>
         <p class="hint">資料只存在這台裝置的瀏覽器裡。偶爾匯出一份備份，換手機或清除瀏覽器資料後可以匯入還原。自己拍的照片也會一起備份。</p>
         <button class="big-btn" id="export">📤 匯出備份</button>
@@ -50,6 +82,7 @@ export async function renderSettings(container) {
     </section>`;
 
   setupSliders(container);
+  setupServices(container);
   setupBackup(container);
   container.querySelector('#force-update').addEventListener('click', forceUpdate);
 }
@@ -74,12 +107,75 @@ function setupSliders(container) {
   });
 
   container.querySelector('#reset-settings').addEventListener('click', async () => {
-    for (const [key, value] of Object.entries(DEFAULT_SETTINGS)) {
+    // 只恢復遊戲參數（不動 API key）
+    for (const key of Object.keys(SETTING_RANGES)) {
+      const value = DEFAULT_SETTINGS[key];
       await saveSetting(key, value);
       container.querySelector(`input[name="${key}"]`).value = value;
       container.querySelector(`[data-value-of="${key}"]`).textContent = value;
     }
     showSaved();
+  });
+}
+
+// ===== 外部服務：key 輸入完就存；測試按鈕 =====
+function setupServices(container) {
+  ['pixabayApiKey', 'geminiApiKey', 'geminiModel'].forEach((name) => {
+    const input = container.querySelector(`input[name="${name}"]`);
+    input.addEventListener('change', () => saveSetting(name, input.value.trim()));
+  });
+
+  // 👁️：切換顯示／隱藏 key
+  container.querySelectorAll('[data-toggle]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const input = container.querySelector(`input[name="${button.dataset.toggle}"]`);
+      input.type = input.type === 'password' ? 'text' : 'password';
+    });
+  });
+
+  const show = (id, text, ok) => {
+    const p = container.querySelector(id);
+    p.textContent = text;
+    p.className = `test-result ${ok ? 'ok' : 'error'}`;
+    p.hidden = false;
+  };
+
+  container.querySelector('#test-pixabay').addEventListener('click', async (event) => {
+    const key = container.querySelector('input[name="pixabayApiKey"]').value.trim();
+    if (!key) return show('#pixabay-result', '請先填 key。', false);
+    await saveSetting('pixabayApiKey', key);
+    event.target.disabled = true;
+    try {
+      const count = await pixabay.testConnection(key);
+      show('#pixabay-result', `✓ 成功！搜尋 coffee 找到 ${count} 張圖。`, true);
+    } catch (error) {
+      show('#pixabay-result', error.message, false);
+    }
+    event.target.disabled = false;
+  });
+
+  container.querySelector('#test-gemini').addEventListener('click', async (event) => {
+    const key = container.querySelector('input[name="geminiApiKey"]').value.trim();
+    const modelInput = container.querySelector('input[name="geminiModel"]');
+    if (!key) return show('#gemini-result', '請先填 key。', false);
+    await saveSetting('geminiApiKey', key);
+    event.target.disabled = true;
+    try {
+      const models = await gemini.testConnection(key);
+      // 把可用的 model 放進輸入框的下拉選單
+      container.querySelector('#model-list').innerHTML =
+        models.map((m) => `<option value="${escapeHtml(m)}">`).join('');
+      const current = modelInput.value.trim();
+      const isAlias = /-latest$/.test(current); // 「-latest」是別名，清單裡不一定有，但可以用
+      if (models.includes(current) || isAlias) {
+        show('#gemini-result', `✓ key 可以用！目前的 model「${current}」${isAlias ? '是自動跟隨最新版的別名' : '可用'}。`, true);
+      } else {
+        show('#gemini-result', `key 可以用，但清單裡沒有「${current}」。點 model 輸入框，從下拉選單選一個（名稱有 flash 的通常免費）。`, false);
+      }
+    } catch (error) {
+      show('#gemini-result', error.message, false);
+    }
+    event.target.disabled = false;
   });
 }
 

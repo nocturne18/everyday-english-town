@@ -12,6 +12,7 @@ import * as db from '../db.js';
 import { makeWordId, getThemeContent } from '../themes.js';
 import { resizeImage, saveImage, deleteImage, getImageUrl } from '../images.js';
 import { speak } from '../speech.js';
+import { imageProvider } from '../image-finder.js';
 
 const KIND_OPTIONS = [
   ['thing', '物品（看得到、摸得到的東西）'],
@@ -51,8 +52,22 @@ export async function renderWordEdit(container, themeId, wordId) {
               📷 拍照／選照片
               <input type="file" accept="image/*" name="photo" hidden>
             </label>
+            <button type="button" class="big-btn secondary" id="search-photo">🔍 從圖庫找</button>
             <button type="button" class="big-btn secondary" id="remove-photo" ${currentImageUrl ? '' : 'hidden'}>🗑️ 移除照片</button>
           </div>
+        </div>
+        <p class="photo-credit" ${word?.imageSource === 'pixabay' && currentImageUrl ? '' : 'hidden'}>
+          圖片來源：<a href="${imageProvider.SOURCE_URL}" target="_blank" rel="noopener">${imageProvider.SOURCE_NAME}</a>
+        </p>
+
+        <div class="image-search" hidden>
+          <div class="field-row">
+            <input class="image-query" value="${escapeHtml(word?.imageQuery || word?.en || '')}" placeholder="用英文搜尋，例如 receipt" autocapitalize="off">
+            <button type="button" class="mini-btn" id="do-search">搜尋</button>
+          </div>
+          <p class="hint search-status"></p>
+          <div class="image-results"></div>
+          <small class="hint">圖片來自 <a href="${imageProvider.SOURCE_URL}" target="_blank" rel="noopener">${imageProvider.SOURCE_NAME}</a>。點一張就會選用。</small>
         </div>
 
         <label class="field">英文 *
@@ -96,19 +111,28 @@ export async function renderWordEdit(container, themeId, wordId) {
   const preview = container.querySelector('.photo-preview');
   const removeButton = container.querySelector('#remove-photo');
 
-  // 照片的狀態：newPhotoBlob = 新選的照片；removePhoto = 要移除舊照片
-  let newPhotoBlob = null;
+  const credit = container.querySelector('.photo-credit');
+
+  // 照片的狀態：
+  //   newPhoto = 新選的照片 { blob, source: 'upload' | 'pixabay', ref }
+  //   removePhoto = 要移除舊照片
+  let newPhoto = null;
   let removePhoto = false;
+
+  const useNewPhoto = (photo) => {
+    newPhoto = photo;
+    removePhoto = false;
+    preview.innerHTML = `<img src="${URL.createObjectURL(photo.blob)}" alt="">`;
+    removeButton.hidden = false;
+    credit.hidden = photo.source !== 'pixabay';
+  };
 
   form.photo.addEventListener('change', async () => {
     const file = form.photo.files[0];
     if (!file) return;
     preview.innerHTML = '<span class="photo-empty">處理中…</span>';
     try {
-      newPhotoBlob = await resizeImage(file);
-      removePhoto = false;
-      preview.innerHTML = `<img src="${URL.createObjectURL(newPhotoBlob)}" alt="">`;
-      removeButton.hidden = false;
+      useNewPhoto({ blob: await resizeImage(file), source: 'upload', ref: null });
     } catch (error) {
       console.error(error);
       preview.innerHTML = '<span class="photo-empty">這張照片讀不出來，換一張試試</span>';
@@ -116,18 +140,66 @@ export async function renderWordEdit(container, themeId, wordId) {
   });
 
   removeButton.addEventListener('click', () => {
-    newPhotoBlob = null;
+    newPhoto = null;
     removePhoto = true;
     form.photo.value = '';
     preview.innerHTML = '<span class="photo-empty">還沒有照片</span>';
     removeButton.hidden = true;
+    credit.hidden = true;
+  });
+
+  // 從圖庫找：顯示搜尋區，列出 9 張小圖，點一張就下載並選用
+  const searchBox = container.querySelector('.image-search');
+  const queryInput = container.querySelector('.image-query');
+  const status = container.querySelector('.search-status');
+  const results = container.querySelector('.image-results');
+
+  const runSearch = async () => {
+    const query = queryInput.value.trim() || form.en.value.trim();
+    if (!query) return;
+    status.textContent = '搜尋中…';
+    results.innerHTML = '';
+    try {
+      const hits = await imageProvider.searchImages(query, { perPage: 9 });
+      status.textContent = hits.length ? '' : '找不到圖，換個英文關鍵字試試（越具體越好，例如 pill bottle）。';
+      results.innerHTML = hits.map((hit, i) =>
+        `<button type="button" class="image-result" data-i="${i}"><img src="${hit.previewUrl}" alt=""></button>`).join('');
+      results.querySelectorAll('.image-result').forEach((button) => {
+        button.addEventListener('click', async () => {
+          const hit = hits[Number(button.dataset.i)];
+          status.textContent = '下載中…';
+          try {
+            useNewPhoto({ blob: await imageProvider.downloadImage(hit), source: 'pixabay', ref: hit.ref });
+            status.textContent = '✓ 已選用，記得按「儲存」。';
+            searchBox.hidden = true;
+            preview.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          } catch (error) {
+            status.textContent = error.message;
+          }
+        });
+      });
+    } catch (error) {
+      status.textContent = error.message;
+    }
+  };
+
+  container.querySelector('#search-photo').addEventListener('click', () => {
+    searchBox.hidden = !searchBox.hidden;
+    if (!searchBox.hidden && !results.innerHTML) runSearch();
+  });
+  container.querySelector('#do-search').addEventListener('click', runSearch);
+  queryInput.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault(); // 不要送出整個表單
+      runSearch();
+    }
   });
 
   container.querySelector('#speak-en').addEventListener('click', () => speak(form.en.value));
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault(); // 不要讓瀏覽器自己送出表單、重新整理頁面
-    const error = await saveWord({ form, theme, word, newPhotoBlob, removePhoto });
+    const error = await saveWord({ form, theme, word, newPhoto, removePhoto });
     if (error) {
       const box = container.querySelector('.form-error');
       box.textContent = error;
@@ -149,7 +221,7 @@ export async function renderWordEdit(container, themeId, wordId) {
 }
 
 // 儲存；有問題時回傳錯誤訊息（字串），成功回傳 null
-async function saveWord({ form, theme, word, newPhotoBlob, removePhoto }) {
+async function saveWord({ form, theme, word, newPhoto, removePhoto }) {
   const text = (name) => form[name].value.trim();
   const data = {
     en: text('en'),
@@ -191,17 +263,18 @@ async function saveWord({ form, theme, word, newPhotoBlob, removePhoto }) {
   }
 
   // 照片：換新照片或移除時，把舊的圖刪掉
-  if (newPhotoBlob || removePhoto) {
+  if (newPhoto || removePhoto) {
     await deleteImage(saved.imageId);
     saved.imageId = null;
     saved.imageRef = null;
   }
-  if (newPhotoBlob) {
-    saved.imageId = await saveImage(newPhotoBlob, 'upload');
+  if (newPhoto) {
+    saved.imageId = await saveImage(newPhoto.blob, newPhoto.source);
+    saved.imageRef = newPhoto.ref;
+    saved.imageSource = newPhoto.source;
   }
-  // 決定顯示方式：有圖用圖，否則有 emoji 用 emoji，都沒有用中文字卡
-  if (saved.imageId) saved.imageSource = newPhotoBlob ? 'upload' : saved.imageSource;
-  else saved.imageSource = saved.emoji ? 'emoji' : 'text';
+  // 沒有圖：有 emoji 用 emoji，都沒有用中文字卡
+  if (!saved.imageId) saved.imageSource = saved.emoji ? 'emoji' : 'text';
 
   await db.putOne('words', saved);
   return null;

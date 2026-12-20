@@ -8,6 +8,7 @@
 //   #/dialogue/pharmacy/對話id      → 對話冒險
 //   #/edit/pharmacy/new            → 新增單字
 //   #/edit/pharmacy/單字id          → 編輯單字
+//   #/new                          → 蓋新地點（Gemini／貼 JSON）
 //   #/settings       → 設定頁
 // 用 # 切換畫面的好處：手機的「返回」鍵可以自然回到上一個畫面。
 
@@ -18,6 +19,7 @@ import { renderSettings } from './screens/settings.js';
 import { renderSceneHunt } from './screens/scene-hunt.js';
 import { renderDialogue } from './screens/dialogue.js';
 import { renderWordEdit } from './screens/word-edit.js';
+import { renderNewTheme } from './screens/new-theme.js';
 
 const app = document.getElementById('app');
 
@@ -37,6 +39,8 @@ async function route() {
       await renderDialogue(app, decodeURIComponent(parts[1]), parts[2] && decodeURIComponent(parts[2]));
     } else if (parts[0] === 'edit' && parts[1] && parts[2]) {
       await renderWordEdit(app, decodeURIComponent(parts[1]), decodeURIComponent(parts[2]));
+    } else if (parts[0] === 'new') {
+      await renderNewTheme(app);
     } else if (parts[0] === 'settings') {
       await renderSettings(app);
     } else {

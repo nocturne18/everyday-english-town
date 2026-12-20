@@ -22,11 +22,11 @@ export async function renderMap(container) {
       <p class="town-hint">點一棟建築開始練習 👇</p>
       <div class="town-grid">
         ${themes.map(buildingHtml).join('')}
-        <div class="lot empty-lot">
-          <span class="empty-lot-icon">🚧</span>
+        <a class="lot empty-lot" href="#/new">
+          <span class="empty-lot-icon">🏗️</span>
           <span>空地</span>
-          <small>之後可以用 AI 蓋新主題</small>
-        </div>
+          <small>點這裡蓋新地點</small>
+        </a>
       </div>
     </section>`;
 }

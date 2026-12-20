@@ -66,10 +66,17 @@ AI 插圖、實物圖鑑（拍照收集卡）、購物任務、反向猜字、�
 | `words` | `id` = `主題id:英文slug`（例 `pharmacy:copay`） | 主題包的單字欄位 + `themeId`、`order`、`imageId`、`imageRef`、`imageSource`（`upload`/`pixabay`/`emoji`/`text`）、`stats: { correct, wrong, lastSeen, lastCorrect }`；選填 `custom: true`（自己新增的字）、`edited: true`（改過的內建字，改版時不覆蓋） |
 | `dialogues` | `id` = `主題id:對話id` | 主題包的對話欄位 + `themeId`、`order`、`best`（最佳成績＝第一次就選對的步數，沒玩過是 `null`） |
 | `images` | `id`（例 `img_xxxx`） | `{ id, blob, source: 'upload'/'pixabay', createdAt }`；照片會先縮到最長邊 600px 的 JPEG（見 `js/images.js`） |
-| `settings` | `key` | `{ key, value }`；目前的 key：`questionsPerRound`、`secondsPerQuestion`、`decayDays`（預設值和可調範圍見 `js/app-settings.js`） |
+| `settings` | `key` | `{ key, value }`；目前的 key：`questionsPerRound`、`secondsPerQuestion`、`decayDays`、`geminiApiKey`、`geminiModel`、`pixabayApiKey`（預設值和可調範圍見 `js/app-settings.js`） |
 
 - 匯入主題包一律透過 `js/themes.js` 的 `importThemePack()`；同 id 的單字會保留 `stats` 和自己上傳／圖庫的圖片，同 id 的對話會保留 `best`；`edited` 的字保留你的版本，`deletedWordIds` 裡的字不加回來
 - 修改內建主題內容後，要把 `js/themes.js` 中 `BUILTIN_THEMES` 對應的 `version` +1
+- 非內建主題（Gemini 產生、貼 JSON）：`builtIn: false`，進資料庫前一律經過 `validateThemePack()` 整理；id 撞到內建主題時自動加 `-2`
+- 圖庫圖片：`imageSource: 'pixabay'`、`imageRef: 'pixabay:編號'`；找圖流程在 `js/image-finder.js`（`concept` 不找圖）
+
+### 外部服務（可替換模組，見 `js/providers/`）
+- `ai-gemini.js`：`generateTheme(placeName)`、`generateMoreWords(theme, words)`、`testConnection(key)`；prompt 與 responseSchema 在 `js/content-rules.js`
+- `image-pixabay.js`：`searchImages(query)`、`getImageByRef(ref)`、`downloadImage(hit)`、`testConnection(key)`
+- 換服務時：寫一個提供同樣函式的新檔案，再改 import 那一行
 
 ### 備份檔（設定頁匯出／匯入，見 `js/backup.js`）
 ```json

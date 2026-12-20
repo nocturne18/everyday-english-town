@@ -1,6 +1,6 @@
 # Everyday English Town — 開發計畫
 
-> 狀態：計畫第 2 版（2026-12-20）。階段 0–5 完成（2026-12-21）；第 9 節的 Service Worker 更新策略提前完成（因為手機卡在舊快取）。下一步：階段 6。
+> 狀態：計畫第 2 版（2026-12-20）。階段 0–6 完成（2026-12-21）；第 9 節的 Service Worker 更新策略提前完成（因為手機卡在舊快取）。下一步：階段 7。
 
 ---
 
@@ -58,6 +58,8 @@ everyday-english-town/
 │  ├─ speech.js            # 發音
 │  ├─ backup.js            # 匯出／匯入、主題包驗證
 │  ├─ content-rules.js     # 主題內容規格（給 Gemini prompt 和「複製 prompt」共用）
+│  ├─ images.js            # 圖片縮小、存取
+│  ├─ image-finder.js      # 幫主題找圖（呼叫圖庫 provider）
 │  ├─ providers/
 │  │  ├─ ai-gemini.js      # 產生主題
 │  │  └─ image-pixabay.js  # 搜圖
@@ -66,6 +68,8 @@ everyday-english-town/
 │     ├─ theme.js          # 主題頁：單字列表、新增／編輯、換圖
 │     ├─ scene-hunt.js     # 遊戲 A：場景尋寶
 │     ├─ dialogue.js       # 遊戲 B：對話冒險
+│     ├─ word-edit.js      # 新增／編輯單字、拍照、從圖庫換圖
+│     ├─ new-theme.js      # 蓋新地點（Gemini／複製 prompt／貼 JSON）
 │     └─ settings.js       # 設定頁
 ├─ CLAUDE.md
 ├─ PLAN.md                 # 本文件

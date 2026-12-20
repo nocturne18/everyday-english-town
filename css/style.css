@@ -146,6 +146,7 @@ a { color: inherit; text-decoration: none; }
 }
 .empty-lot-icon { font-size: 32px; }
 .empty-lot small { font-size: 12px; }
+a.empty-lot:active { transform: scale(0.97); }
 
 /* ===== 主題頁、設定頁共用 ===== */
 
@@ -637,3 +638,46 @@ a.big-btn { text-decoration: none; }
 .file-btn { cursor: pointer; }
 .backup-status { margin: 0; padding: 10px 14px; border-radius: 10px; background: #E8F5E9; color: #2E7D32; }
 .backup-status.error { background: #FFEBEE; color: #C62828; }
+.test-result { margin: 0; padding: 8px 12px; border-radius: 10px; font-size: 14px; }
+.test-result.ok { background: #E8F5E9; color: #2E7D32; }
+.test-result.error { background: #FFEBEE; color: #C62828; }
+.settings-page .hint { margin: 0; }
+
+/* 主題頁的工具按鈕（找圖、補充單字） */
+.tool-buttons { display: flex; gap: 8px; margin-top: 12px; }
+.tool-btn {
+  flex: 1;
+  min-height: 48px;
+  padding: 8px;
+  border: 2px solid var(--theme-color);
+  border-radius: var(--radius);
+  background: white;
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+}
+.tool-btn:disabled { opacity: 0.5; }
+.tool-status, .new-status { margin: 8px 0 0; padding: 10px 14px; border-radius: 10px; background: #E8F5E9; color: #2E7D32; font-size: 14px; }
+.tool-status.error, .new-status.error { background: #FFEBEE; color: #C62828; }
+.new-status textarea { width: 100%; margin-top: 6px; font-size: 12px; }
+.credit { text-align: center; font-size: 12px; }
+.theme-page .big-btn.danger { width: 100%; margin-top: 16px; }
+
+/* 單字編輯：圖庫搜尋 */
+.photo-credit { margin: -4px 0 0; font-size: 12px; color: var(--muted); }
+.image-search { display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: var(--radius); background: white; }
+.image-search input { flex: 1; padding: 10px; border: 1px solid #CCC; border-radius: 10px; font: inherit; font-size: 17px; }
+.image-search .mini-btn { height: 44px; }
+.image-results { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.image-result { padding: 0; border: none; border-radius: 8px; overflow: hidden; aspect-ratio: 1; cursor: pointer; background: #EEE; }
+.image-result img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.search-status:empty { display: none; }
+
+/* 蓋新地點 */
+.new-theme .card { display: flex; flex-direction: column; gap: 10px; }
+.new-theme .card .big-btn { justify-content: center; }
+.new-theme textarea#pack-json { width: 100%; padding: 10px; border: 1px solid #CCC; border-radius: 10px; font-family: ui-monospace, Consolas, monospace; font-size: 13px; }
+.new-theme .hint { margin: 0; }
+.row-buttons { display: flex; gap: 8px; }
+.row-buttons > * { flex: 1; }

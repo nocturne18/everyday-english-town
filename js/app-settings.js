@@ -7,6 +7,10 @@ export const DEFAULT_SETTINGS = {
   questionsPerRound: 8,   // 場景尋寶每輪題數
   secondsPerQuestion: 10, // 每題時限（秒）
   decayDays: 14,          // 熟練衰退天數：超過幾天沒出現就不算熟練
+  // 外部服務（key 只存在這台裝置，不會匯出到備份檔）
+  geminiApiKey: '',
+  geminiModel: 'gemini-flash-latest', // 「最新的 Flash」別名；不能用時到設定頁按「測試」換一個
+  pixabayApiKey: '',
 };
 
 // 設定頁的滑桿：範圍、間隔、說明
