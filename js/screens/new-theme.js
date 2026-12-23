@@ -67,10 +67,11 @@ export async function renderNewTheme(container) {
     const show = status('#generate-status');
     if (!place) return show('請先填地點名稱。', true);
     generateButton.disabled = true;
-    show(`✨ Gemini 正在蓋「${escapeHtml(place)}」…（大約 30–60 秒，請不要離開這頁）`);
+    show(`✨ Gemini 正在蓋「${escapeHtml(place)}」…（通常 1 分鐘內，請不要離開這頁或關螢幕）`);
     try {
-      const pack = await ai.generateTheme(place);
-      await importNewPack(pack, show);
+      const { pack, warning } = await ai.generateTheme(place, (text) => show(`✨ ${escapeHtml(text)}`));
+      await importNewPack(pack, show, warning);
+      generateButton.disabled = false; // 按了「取消」時還留在這頁，要能再按
     } catch (error) {
       show(escapeHtml(error.message), true);
       generateButton.disabled = false;
@@ -82,7 +83,7 @@ export async function renderNewTheme(container) {
     const place = placeInput.value.trim();
     const show = status('#copy-status');
     if (!place) return show('請先在上面填地點名稱。', true);
-    const prompt = buildThemePrompt(place, { forCopy: true });
+    const prompt = buildThemePrompt(place);
     try {
       await navigator.clipboard.writeText(prompt);
       show('✓ 已複製！貼到 Claude 或 ChatGPT，再把回覆的 JSON 貼到下面。');
@@ -118,8 +119,9 @@ export async function renderNewTheme(container) {
 }
 
 // 檢查 → 存進資料庫 → 自動找圖 → 打開新主題
-async function importNewPack(rawPack, show) {
+async function importNewPack(rawPack, show, warning = '') {
   const { pack, notes } = validateThemePack(rawPack);
+  if (warning) notes.push(warning);
 
   // id 撞到已有的主題：內建主題不能被蓋掉，自動換個 id；自己的主題問要不要更新
   // （單字 id 會在 importThemePack 裡依最後的主題 id 產生）
@@ -151,5 +153,6 @@ async function importNewPack(rawPack, show) {
     }
   }
   show(`${summary}<br>打開中…`);
-  setTimeout(() => { location.hash = `#/theme/${encodeURIComponent(theme.id)}`; }, 1200);
+  // 有提醒時多停一下，才來得及看
+  setTimeout(() => { location.hash = `#/theme/${encodeURIComponent(theme.id)}`; }, warning ? 5000 : 1200);
 }

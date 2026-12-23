@@ -1,0 +1,15 @@
+<!-- App 圖示原稿：重要內容都放在中間 80%，Android 裁成圓形也不會切到 -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect width="512" height="512" fill="#8BC34A"/>
+  <rect y="372" width="512" height="140" fill="#4E7D3A"/>
+  <!-- 左邊小屋 -->
+  <rect x="104" y="258" width="120" height="122" fill="#FFF3E0"/>
+  <path d="M90 262 164 192 238 262Z" fill="#26A69A"/>
+  <rect x="132" y="290" width="36" height="36" rx="4" fill="#FFD54F"/>
+  <!-- 右邊大屋 -->
+  <rect x="222" y="212" width="176" height="168" fill="#FFFFFF"/>
+  <path d="M202 218 310 112 418 218Z" fill="#E4572E"/>
+  <rect x="284" y="300" width="52" height="80" rx="4" fill="#795548"/>
+  <rect x="242" y="240" width="40" height="40" rx="4" fill="#FFD54F"/>
+  <rect x="338" y="240" width="40" height="40" rx="4" fill="#FFD54F"/>
+</svg>

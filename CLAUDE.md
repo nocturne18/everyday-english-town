@@ -74,7 +74,7 @@ AI 插圖、實物圖鑑（拍照收集卡）、購物任務、反向猜字、�
 - 圖庫圖片：`imageSource: 'pixabay'`、`imageRef: 'pixabay:編號'`；找圖流程在 `js/image-finder.js`（`concept` 不找圖）
 
 ### 外部服務（可替換模組，見 `js/providers/`）
-- `ai-gemini.js`：`generateTheme(placeName)`、`generateMoreWords(theme, words)`、`testConnection(key)`；prompt 與 responseSchema 在 `js/content-rules.js`
+- `ai-gemini.js`：`generateTheme(placeName, onStatus)` → `{ pack, warning }`、`generateMoreWords(theme, words, onStatus)`、`testConnection(key)`；prompt 與 responseSchema 在 `js/content-rules.js`。單字和對話分兩個請求同時跑；忙碌時自動重試，再不行就依 `FALLBACK_MODELS` 換 model
 - `image-pixabay.js`：`searchImages(query)`、`getImageByRef(ref)`、`downloadImage(hit)`、`testConnection(key)`
 - 換服務時：寫一個提供同樣函式的新檔案，再改 import 那一行
 

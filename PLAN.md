@@ -1,6 +1,6 @@
 # Everyday English Town — 開發計畫
 
-> 狀態：計畫第 2 版（2026-12-20）。階段 0–6 完成（2026-12-21）；第 9 節的 Service Worker 更新策略提前完成（因為手機卡在舊快取）。下一步：階段 7。
+> 狀態：計畫第 2 版（2026-12-20）。階段 0–6 完成（2026-12-21）；第 9 節的 Service Worker 更新策略提前完成（因為手機卡在舊快取）。階段 7 的 manifest、圖示、安裝按鈕也已完成（2026-12-23），剩離線快取補強與手機操作細節。
 
 ---
 
@@ -57,6 +57,7 @@ everyday-english-town/
 │  ├─ app-settings.js      # 設定預設值（題數 8、時限 10 秒、衰退 14 天）與讀寫
 │  ├─ speech.js            # 發音
 │  ├─ backup.js            # 匯出／匯入、主題包驗證
+│  ├─ install.js           # 安裝到桌面／主畫面
 │  ├─ content-rules.js     # 主題內容規格（給 Gemini prompt 和「複製 prompt」共用）
 │  ├─ images.js            # 圖片縮小、存取
 │  ├─ image-finder.js      # 幫主題找圖（呼叫圖庫 provider）

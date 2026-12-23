@@ -108,7 +108,7 @@ function setupTools(container, theme, { pixabayApiKey, geminiApiKey }) {
     showStatus('✨ Gemini 想新單字中…（約 20–40 秒）');
     try {
       const { words } = await getThemeContent(theme.id);
-      const result = await ai.generateMoreWords(theme, words);
+      const result = await ai.generateMoreWords(theme, words, (text) => showStatus(`✨ ${escapeHtml(text)}`));
       const added = await addWordsToTheme(theme.id, result.words);
       let imageNote = '';
       if (added.length && pixabayApiKey) {

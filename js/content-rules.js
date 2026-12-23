@@ -2,9 +2,11 @@
 // （規格說明見 PLAN.md 第 3 節；改這裡就會同時影響兩邊）
 
 // 內容規則（寫成英文，AI 比較好理解；中文欄位的要求寫在裡面）
+const AUDIENCE = `You are creating study material for a Taiwanese adult who lives in the US and already has TOEFL-level English.
+Goal: everyday American life vocabulary and phrases that textbooks don't teach.`;
+
 const RULES = `
-You are creating study material for a Taiwanese adult who lives in the US and already has TOEFL-level English.
-Goal: everyday American life vocabulary and phrases that textbooks don't teach.
+${AUDIENCE}
 
 Content rules:
 - Skip basic words (milk, bread, money, doctor...). Pick words and phrases people actually run into in this place in the US.
@@ -51,21 +53,51 @@ const FORMAT_EXAMPLE = `{
   ]
 }`;
 
-// 產生整個新主題的 prompt
+// 範例拆成兩半：Gemini 分兩個請求產生（單字、對話），各自只需要看自己那一半
+const example = JSON.parse(FORMAT_EXAMPLE);
+const WORDS_EXAMPLE = JSON.stringify({ theme: example.theme, words: example.words }, null, 1);
+const DIALOGUES_EXAMPLE = JSON.stringify({ dialogues: example.dialogues }, null, 1);
+
+const wordsTask = (placeName) => `Task: create a theme pack for this place: "${placeName}".
+- 30-40 words (cover as much of this place as you can).
+- theme.id: short kebab-case English (e.g. "dmv", "hair-salon"). theme.name: English name. theme.nameZh: Traditional Chinese name. theme.icon: one fitting emoji. theme.color: a medium-dark hex color that white text is readable on.`;
+
+// Gemini 用：只產生主題資料和單字
+export function buildThemeWordsPrompt(placeName) {
+  return `${RULES}
+
+${wordsTask(placeName)}
+
+Output format (follow exactly):
+${WORDS_EXAMPLE}`;
+}
+
+// Gemini 用：只產生對話
+export function buildDialoguesPrompt(placeName) {
+  return `${AUDIENCE}
+Lines must sound like real casual American speech. All Chinese must be Traditional Chinese (Taiwan usage).
+
+${DIALOGUE_RULES}
+
+Task: write the dialogues for this place: "${placeName}".
+
+Output format (follow exactly):
+${DIALOGUES_EXAMPLE}`;
+}
+
+// 一次產生整個主題的 prompt（「複製 prompt」貼到其他 AI 用）
 // placeName：使用者輸入的地點，例如 "DMV" 或 "監理站"
-// forCopy：true 時是給「複製 prompt」用，會多加「只回 JSON」的說明（Gemini 有強制 JSON，不需要）
-export function buildThemePrompt(placeName, { forCopy = false } = {}) {
+export function buildThemePrompt(placeName) {
   return `${RULES}
 
 ${DIALOGUE_RULES}
 
-Task: create a theme pack for this place: "${placeName}".
-- 30-40 words (cover as much of this place as you can).
-- theme.id: short kebab-case English (e.g. "dmv", "hair-salon"). theme.name: English name. theme.nameZh: Traditional Chinese name. theme.icon: one fitting emoji. theme.color: a medium-dark hex color that white text is readable on.
+${wordsTask(placeName)}
 
 Output format (follow exactly):
 ${FORMAT_EXAMPLE}
-${forCopy ? '\nReply with ONLY the JSON (no explanation, no markdown code fence), so it can be pasted directly into the app.' : ''}`;
+
+Reply with ONLY the JSON (no explanation, no markdown code fence), so it can be pasted directly into the app.`;
 }
 
 // 「補充更多單字」的 prompt：給已經有的字，請 AI 產生沒有的
@@ -125,17 +157,20 @@ const DIALOGUE_SCHEMA = S('OBJECT', {
   required: ['id', 'title', 'npc', 'steps'],
 });
 
-export const THEME_SCHEMA = S('OBJECT', {
+export const THEME_WORDS_SCHEMA = S('OBJECT', {
   properties: {
-    format: S('STRING'),
     theme: S('OBJECT', {
       properties: { id: S('STRING'), name: S('STRING'), nameZh: S('STRING'), icon: S('STRING'), color: S('STRING') },
       required: ['id', 'name', 'nameZh', 'icon', 'color'],
     }),
     words: S('ARRAY', { items: WORD_SCHEMA }),
-    dialogues: S('ARRAY', { items: DIALOGUE_SCHEMA }),
   },
-  required: ['theme', 'words', 'dialogues'],
+  required: ['theme', 'words'],
+});
+
+export const DIALOGUES_SCHEMA = S('OBJECT', {
+  properties: { dialogues: S('ARRAY', { items: DIALOGUE_SCHEMA }) },
+  required: ['dialogues'],
 });
 
 export const MORE_WORDS_SCHEMA = S('OBJECT', {

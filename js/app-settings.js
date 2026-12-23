@@ -9,7 +9,7 @@ export const DEFAULT_SETTINGS = {
   decayDays: 14,          // 熟練衰退天數：超過幾天沒出現就不算熟練
   // 外部服務（key 只存在這台裝置，不會匯出到備份檔）
   geminiApiKey: '',
-  geminiModel: 'gemini-flash-latest', // 「最新的 Flash」別名；不能用時到設定頁按「測試」換一個
+  geminiModel: 'gemini-3.5-flash-lite', // Flash-Lite 最快；不能用時會自動換備用 model（見 ai-gemini.js）
   pixabayApiKey: '',
 };
 

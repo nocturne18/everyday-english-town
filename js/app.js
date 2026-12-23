@@ -12,6 +12,7 @@
 //   #/settings       → 設定頁
 // 用 # 切換畫面的好處：手機的「返回」鍵可以自然回到上一個畫面。
 
+import './install.js'; // 要最早載入，才接得到瀏覽器的安裝事件
 import { ensureBuiltinThemes } from './themes.js';
 import { renderMap } from './screens/map.js';
 import { renderTheme } from './screens/theme.js';

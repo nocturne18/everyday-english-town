@@ -5,6 +5,7 @@ import { getSettings, saveSetting, SETTING_RANGES, DEFAULT_SETTINGS } from '../a
 import { exportBackup, downloadText, readBackupFile, restoreBackup } from '../backup.js';
 import { todayString } from '../review.js';
 import { escapeHtml } from '../utils.js';
+import { isInstalledApp, promptInstall } from '../install.js';
 import * as gemini from '../providers/ai-gemini.js';
 import * as pixabay from '../providers/image-pixabay.js';
 
@@ -73,6 +74,14 @@ export async function renderSettings(container) {
         <p class="backup-status" hidden></p>
       </div>
 
+      ${isInstalledApp() ? '' : `
+      <div class="card">
+        <h2>📲 安裝</h2>
+        <p class="hint">安裝後會有自己的圖示，像一般 App 一樣打開。資料和現在這個瀏覽器共用，不會不見。</p>
+        <button class="big-btn" id="install">📲 安裝到桌面／主畫面</button>
+        <p class="hint" id="install-help" hidden></p>
+      </div>`}
+
       <div class="card">
         <h2>版本</h2>
         <p class="version">${APP_VERSION}</p>
@@ -85,6 +94,15 @@ export async function renderSettings(container) {
   setupServices(container);
   setupBackup(container);
   container.querySelector('#force-update').addEventListener('click', forceUpdate);
+
+  container.querySelector('#install')?.addEventListener('click', async () => {
+    const result = await promptInstall();
+    const help = container.querySelector('#install-help');
+    help.hidden = result === 'dismissed';
+    help.textContent = result === 'accepted'
+      ? '✓ 安裝中，等一下就會出現圖示。'
+      : '瀏覽器沒有提供安裝視窗（可能已經裝過了）。也可以手動安裝：Android Chrome 按右上角 ⋮ →「加到主畫面」→「安裝」；電腦 Chrome 按右上角 ⋮ →「投放、儲存與分享」→「安裝頁面為應用程式」；電腦 Edge 按 ⋯ →「應用程式」→「安裝此網站」。';
+  });
 }
 
 // ===== 遊戲參數滑桿：拖動時更新數字，放開時儲存 =====
