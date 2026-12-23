@@ -90,14 +90,17 @@ function setupTools(container, theme, { pixabayApiKey, geminiApiKey }) {
     setBusy(true);
     try {
       const result = await findImagesForTheme(theme.id, (done, total) => {
-        showStatus(`🔍 找圖中… ${done} / ${total}（抽象概念的字會維持中文字卡）`);
+        showStatus(`🔍 找圖中… ${done} / ${total}（只找物品，圖不貼切就用中文字卡）`);
       });
       setBusy(false);
-      if (result.total === 0) return showStatus('物品和動作的字都已經有圖了 👍');
+      if (result.total === 0 && result.removed === 0) return showStatus('物品類的字都已經有圖了 👍');
       await reload();
-      showStatus(`✓ 找到 ${result.found} 張圖${result.notFound ? `，${result.notFound} 個字找不到（可以點 ✏️ 換關鍵字搜尋或自己拍）` : ''}。`);
+      showStatus(`✓ 找到 ${result.found} 張貼切的圖${
+        result.removed ? `，拿掉 ${result.removed} 張不貼切的舊圖` : ''}${
+        result.notFound ? `，${result.notFound} 個字沒有貼切的圖，用中文字卡或 emoji（想要圖可以點 ✏️ 自己挑或拍）` : ''}。`);
     } catch (error) {
       setBusy(false);
+      await reload(); // 停下來之前可能已經換過或拿掉一些圖，畫面要跟上
       showStatus(error.message, true);
     }
   });

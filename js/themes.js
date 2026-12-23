@@ -70,6 +70,7 @@ export async function importThemePack(pack, { builtIn = false, order = Date.now(
       imageId: keepImage ? old.imageId : null,
       imageRef: keepImage ? old.imageRef : null,
       imageSource: keepImage ? old.imageSource : (w.emoji ? 'emoji' : 'text'),
+      ...(keepImage && old.imageChecked ? { imageChecked: true } : {}), // 找圖時檢查過了
       stats: old?.stats ?? { correct: 0, wrong: 0, lastSeen: null },
     };
   }).filter(Boolean); // 去掉上面回傳 null 的（被刪除的字）

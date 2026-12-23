@@ -7,7 +7,7 @@
 // ⚠️ 每次部署都要把 VERSION 改成跟 js/version.js 一樣。
 //    這個檔案只要有任何改變，手機就會安裝新的 Service Worker 並清掉舊快取。
 
-const VERSION = '2026.12.23-1';
+const VERSION = '2026.12.23-2';
 const CACHE_NAME = `town-${VERSION}`;
 const NETWORK_TIMEOUT_MS = 3000;
 

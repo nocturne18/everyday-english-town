@@ -1,7 +1,7 @@
 // 圖片 provider：Pixabay（免費圖庫）
 //
 // 對外提供：
-//   searchImages(query, { perPage })  → [{ ref, previewUrl, imageUrl, pageUrl, user }]
+//   searchImages(query, { perPage })  → [{ ref, previewUrl, imageUrl, pageUrl, tags, user }]
 //   getImageByRef(ref)                → 同上的一筆（用備份裡的 pixabay:12345 重抓同一張）
 //   downloadImage(hit)                → 圖片 Blob（要存進本機）
 //   testConnection(apiKey)
@@ -46,6 +46,7 @@ async function callApi(key, params) {
     previewUrl: hit.previewURL,     // 小圖（最長 150px），選圖時顯示
     imageUrl: hit.webformatURL,     // 中圖（最長 640px），下載存起來用
     pageUrl: hit.pageURL,
+    tags: hit.tags ?? '',           // 英文標籤，例如 "receipt, shopping, paper"，用來判斷貼不貼切
     user: hit.user,
   }));
 }
