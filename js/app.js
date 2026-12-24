@@ -14,6 +14,8 @@
 
 import './install.js'; // 要最早載入，才接得到瀏覽器的安裝事件
 import { ensureBuiltinThemes } from './themes.js';
+import { keepStorage } from './phone.js';
+import { stopSpeaking } from './speech.js';
 import { renderMap } from './screens/map.js';
 import { renderTheme } from './screens/theme.js';
 import { renderSettings } from './screens/settings.js';
@@ -29,6 +31,7 @@ async function route() {
   // 例如 '#/theme/pharmacy' → ['theme', 'pharmacy']
   const parts = (location.hash || '#/').slice(2).split('/');
   window.scrollTo(0, 0);
+  stopSpeaking(); // 換畫面時，不要繼續念上一個畫面的英文
 
   try {
     if (parts[0] === 'theme' && parts[1]) {
@@ -81,11 +84,13 @@ function showUpdateToast() {
   toast.textContent = '🎉 有新版本，點這裡重新整理';
   toast.addEventListener('click', () => location.reload());
   document.body.appendChild(toast);
+  document.body.classList.add('has-toast'); // 頁面底部多留空間，提示才不會蓋住按鈕
 }
 
 // 啟動：先確保內建主題已存進 IndexedDB，再顯示畫面
 async function start() {
   registerServiceWorker();
+  keepStorage();
   try {
     await ensureBuiltinThemes();
   } catch (error) {

@@ -13,6 +13,12 @@
 
 * { box-sizing: border-box; }
 
+/* 往下拉時不要整頁重新整理（玩到一半會被重來） */
+html { overscroll-behavior-y: contain; }
+
+/* 按鈕：快速連點不會放大畫面，長按不會選到文字 */
+button, .big-btn, .building, .choice-btn { touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+
 body {
   margin: 0;
   background: var(--bg);
@@ -30,7 +36,9 @@ a { color: inherit; text-decoration: none; }
   max-width: 520px;
   margin: 0 auto;
   padding: 16px;
+  padding-bottom: max(16px, env(safe-area-inset-bottom)); /* 避開手機底部的手勢列 */
 }
+.has-toast #app { padding-bottom: 96px; }
 
 .loading, .placeholder { color: var(--muted); text-align: center; }
 

@@ -134,10 +134,17 @@ function askQuestion(state) {
   state.deadline = Date.now() + totalMs;
   const fill = state.root.querySelector('.hunt-timer-fill');
   clearInterval(state.timerId);
+  let lastTick = Date.now();
   state.timerId = setInterval(() => {
     // 使用者已經離開這個畫面 → 停止計時
     if (!state.root.isConnected) return clearInterval(state.timerId);
-    const left = state.deadline - Date.now();
+    // 鎖螢幕、切到別的 App 時暫停：把離開的時間加回期限，才不會被當成超時
+    // （手機可能整個凍結計時器，所以兩次更新隔太久也算離開）
+    const now = Date.now();
+    const gap = now - lastTick;
+    lastTick = now;
+    if (document.hidden || gap > 1000) state.deadline += gap;
+    const left = state.deadline - now;
     fill.style.width = `${Math.max(0, left / totalMs) * 100}%`;
     fill.classList.toggle('urgent', left < 3000);
     if (left <= 0) onTimeout(state);

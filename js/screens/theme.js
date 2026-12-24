@@ -8,6 +8,7 @@ import { getThemeContent, addWordsToTheme, deleteTheme } from '../themes.js';
 import { findImagesForTheme, imageProvider } from '../image-finder.js';
 import * as ai from '../providers/ai-gemini.js';
 import { speak } from '../speech.js';
+import { withScreenOn } from '../phone.js';
 import { getSettings } from '../app-settings.js';
 import { isMastered, isDecayed, themeMastery } from '../review.js';
 import { getImageUrls } from '../images.js';
@@ -89,9 +90,9 @@ function setupTools(container, theme, { pixabayApiKey, geminiApiKey }) {
     if (!pixabayApiKey) return needKey('Pixabay');
     setBusy(true);
     try {
-      const result = await findImagesForTheme(theme.id, (done, total) => {
+      const result = await withScreenOn(() => findImagesForTheme(theme.id, (done, total) => {
         showStatus(`🔍 找圖中… ${done} / ${total}（只找物品，圖不貼切就用中文字卡）`);
-      });
+      }));
       setBusy(false);
       if (result.total === 0 && result.removed === 0) return showStatus('物品類的字都已經有圖了 👍');
       await reload();
@@ -111,12 +112,13 @@ function setupTools(container, theme, { pixabayApiKey, geminiApiKey }) {
     showStatus('✨ Gemini 想新單字中…（約 20–40 秒）');
     try {
       const { words } = await getThemeContent(theme.id);
-      const result = await ai.generateMoreWords(theme, words, (text) => showStatus(`✨ ${escapeHtml(text)}`));
+      const result = await withScreenOn(() =>
+        ai.generateMoreWords(theme, words, (text) => showStatus(`✨ ${escapeHtml(text)}`)));
       const added = await addWordsToTheme(theme.id, result.words);
       let imageNote = '';
       if (added.length && pixabayApiKey) {
         showStatus(`已加入 ${added.length} 個字，幫它們找圖中…`);
-        const found = await findImagesForTheme(theme.id).catch(() => null);
+        const found = await withScreenOn(() => findImagesForTheme(theme.id)).catch(() => null);
         if (found) imageNote = `，找到 ${found.found} 張圖`;
       }
       setBusy(false);

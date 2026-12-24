@@ -7,12 +7,57 @@
 // ⚠️ 每次部署都要把 VERSION 改成跟 js/version.js 一樣。
 //    這個檔案只要有任何改變，手機就會安裝新的 Service Worker 並清掉舊快取。
 
-const VERSION = '2026.12.23-2';
+const VERSION = '2026.12.24-1';
 const CACHE_NAME = `town-${VERSION}`;
 const NETWORK_TIMEOUT_MS = 3000;
 
-// 安裝：不用等舊版關掉，直接進入啟用階段
-self.addEventListener('install', () => self.skipWaiting());
+// App 的所有檔案：安裝時一次全部存好，之後沒網路也一定打得開
+// ⚠️ 新增或刪除 js、圖示、內建主題檔案時，這裡也要跟著改
+//    （名稱打錯會讓整個安裝失敗，手機就會停在舊版）
+const APP_FILES = [
+  './',
+  'manifest.json',
+  'css/style.css',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'data/builtin/apartment.json',
+  'data/builtin/coffee-shop.json',
+  'data/builtin/pharmacy.json',
+  'data/builtin/supermarket.json',
+  'js/app-settings.js',
+  'js/app.js',
+  'js/backup.js',
+  'js/content-rules.js',
+  'js/db.js',
+  'js/image-finder.js',
+  'js/images.js',
+  'js/install.js',
+  'js/phone.js',
+  'js/providers/ai-gemini.js',
+  'js/providers/image-pixabay.js',
+  'js/review.js',
+  'js/screens/dialogue.js',
+  'js/screens/map.js',
+  'js/screens/new-theme.js',
+  'js/screens/scene-hunt.js',
+  'js/screens/settings.js',
+  'js/screens/theme.js',
+  'js/screens/word-edit.js',
+  'js/speech.js',
+  'js/themes.js',
+  'js/utils.js',
+  'js/version.js',
+];
+
+// 安裝：先把所有檔案存進新快取，全部成功才接手（不用等舊版關掉）
+// 只要有一個檔案失敗，就繼續用舊版，不會變成半套
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE_NAME);
+    await cache.addAll(APP_FILES.map((file) => new Request(file, { cache: 'no-cache' })));
+    await self.skipWaiting();
+  })());
+});
 
 // 啟用：刪掉舊版本的快取，並立刻接管已經打開的頁面
 self.addEventListener('activate', (event) => {

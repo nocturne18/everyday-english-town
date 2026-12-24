@@ -28,6 +28,7 @@ AI 插圖、實物圖鑑（拍照收集卡）、購物任務、反向猜字、�
 - 每完成一個功能，告訴我怎麼在本機測試
 - 資料格式有變動時，同步更新這份文件的「資料格式」段落
 - 每次部署前，把 `js/version.js` 的 `APP_VERSION` 和 `service-worker.js` 的 `VERSION` 改成同一個新版本號（手機靠它更新）
+- 新增或刪除 App 檔案（js、圖示、內建主題）時，同步更新 `service-worker.js` 的 `APP_FILES`（離線靠它）
 
 ## 資料格式
 詳細說明與完整範例見 PLAN.md 第 5 節；內建主題範例見 `data/builtin/*.json`。

@@ -12,6 +12,7 @@ import { validateThemePack, importThemePack, nextThemeOrder } from '../themes.js
 import { buildThemePrompt } from '../content-rules.js';
 import { getSettings } from '../app-settings.js';
 import { findImagesForTheme } from '../image-finder.js';
+import { withScreenOn } from '../phone.js';
 import * as ai from '../providers/ai-gemini.js';
 
 export async function renderNewTheme(container) {
@@ -69,7 +70,8 @@ export async function renderNewTheme(container) {
     generateButton.disabled = true;
     show(`✨ Gemini 正在蓋「${escapeHtml(place)}」…（通常 1 分鐘內，請不要離開這頁或關螢幕）`);
     try {
-      const { pack, warning } = await ai.generateTheme(place, (text) => show(`✨ ${escapeHtml(text)}`));
+      const { pack, warning } = await withScreenOn(() =>
+        ai.generateTheme(place, (text) => show(`✨ ${escapeHtml(text)}`)));
       await importNewPack(pack, show, warning);
       generateButton.disabled = false; // 按了「取消」時還留在這頁，要能再按
     } catch (error) {
@@ -145,7 +147,8 @@ async function importNewPack(rawPack, show, warning = '') {
   const { pixabayApiKey } = await getSettings();
   if (pixabayApiKey) {
     try {
-      await findImagesForTheme(theme.id, (done, total) => show(`${summary}<br>🔍 找圖中… ${done} / ${total}`));
+      await withScreenOn(() =>
+        findImagesForTheme(theme.id, (done, total) => show(`${summary}<br>🔍 找圖中… ${done} / ${total}`)));
     } catch (error) {
       show(`${summary}<br>找圖失敗：${escapeHtml(error.message)}（之後可以在主題頁再按「幫這個主題找圖」）`, true);
       setTimeout(() => { location.hash = `#/theme/${encodeURIComponent(theme.id)}`; }, 3000);

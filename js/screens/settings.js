@@ -249,6 +249,12 @@ function setupBackup(container) {
 // 解除的話，瀏覽器會改用自己的 HTTP 快取，反而可能拿到舊檔。
 // （IndexedDB 裡的資料完全不動）
 async function forceUpdate(event) {
+  // 沒網路時不能清快取，不然會整個打不開
+  const online = await fetch('js/version.js?check', { method: 'HEAD', cache: 'no-store' }).then((r) => r.ok, () => false);
+  if (!online) {
+    alert('現在連不上網路，等有網路再更新。');
+    return;
+  }
   event.target.disabled = true;
   event.target.textContent = '更新中…';
   if ('serviceWorker' in navigator) {

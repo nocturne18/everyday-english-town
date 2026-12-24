@@ -37,6 +37,11 @@ export function speak(text, rate = 0.9) {
   return speakAll([text], rate);
 }
 
+// 停止發音（離開畫面時用）
+export function stopSpeaking() {
+  if (supported) speechSynthesis.cancel();
+}
+
 // 依序念出好幾段（例如：先念你選的回覆，再念對方的反應）
 export function speakAll(texts, rate = 0.9) {
   if (!supported) return false;
